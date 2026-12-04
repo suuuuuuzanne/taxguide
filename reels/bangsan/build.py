@@ -14,8 +14,8 @@ B = os.path.join(HERE, "build")
 scenes = json.load(open(os.path.join(HERE, "script.json"), encoding="utf-8"))
 
 COVER = {  # chips + two-line headline, per scene that wants one
-    "s1": (["반셀프", "스위치·콘센트", "사실 분들"], "방산시장 르그랑 매장", "여기 있어요"),
-    "s6": (None, "위치 궁금하면", "댓글 남겨주세요"),
+    "s1": (["반셀프", "르그랑 스위치", "사실 분들"], "르그랑 숨은 최저가", "판매처 공개"),
+    "s6": (None, "'르그랑'", "댓글 남겨주세요"),
 }
 
 
