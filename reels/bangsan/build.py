@@ -5,7 +5,7 @@ Needs: build/<scene>.wav (narration), build/p*.png (normalized photos), media/v*
        ../fonts (not in git), node + playwright for text overlays.
 Layout follows ../template/cover.html (Instagram 9:16 safe zones).
 """
-import json, os, subprocess, html
+import json, os, subprocess, html, sys
 
 W, H, FPS = 1080, 1920, 30
 PAD = 0.35  # silence after each narration line
@@ -127,7 +127,31 @@ def build_scene(s):
     return out, total
 
 
+def split_recording(path):
+    """Split one narration recording into per-scene build/<id>.wav at its longest pauses.
+
+    The reader leaves ~1 s of silence between scene lines; we take the N-1 longest
+    silences (N = scene count) as the cut points, in time order.
+    """
+    log = subprocess.run(["ffmpeg", "-i", path, "-af", "silencedetect=noise=-38dB:d=0.45",
+                          "-f", "null", "-"], capture_output=True, text=True).stderr
+    starts = [float(x.split("silence_start: ")[1].split()[0]) for x in log.splitlines() if "silence_start" in x]
+    ends = [float(x.split("silence_end: ")[1].split()[0]) for x in log.splitlines() if "silence_end" in x]
+    gaps = [(e - s, (s + e) / 2) for s, e in zip(starts, ends) if s > 0.3]
+    need = len(scenes) - 1
+    if len(gaps) < need:
+        raise SystemExit(f"found {len(gaps)} pauses, need {need}: leave ~1s silence between lines")
+    cuts = sorted(m for _, m in sorted(gaps, reverse=True)[:need])
+    bounds = [0.0] + cuts + [dur(path)]
+    for s, a, b in zip(scenes, bounds, bounds[1:]):
+        run(["ffmpeg", "-y", "-i", path, "-ss", f"{a:.3f}", "-to", f"{b:.3f}",
+             "-ac", "1", "-ar", "44100", os.path.join(B, f"{s['id']}.wav")])
+        print(f"{s['id']}: {a:.2f}-{b:.2f}s")
+
+
 def main():
+    if len(sys.argv) > 1:  # python3 -I build.py <one narration recording>
+        split_recording(sys.argv[1])
     render_overlays()
     outs = []
     for s in scenes:
