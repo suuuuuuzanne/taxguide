@@ -11,7 +11,9 @@ W, H, FPS = 1080, 1920, 30
 PAD = 0.35  # silence after each narration line
 HERE = os.path.dirname(os.path.abspath(__file__))
 B = os.path.join(HERE, "build")
-scenes = json.load(open(os.path.join(HERE, "script.json"), encoding="utf-8"))
+SCRIPT = os.environ.get("SCRIPT", "script.json")  # e.g. SCRIPT=script_silent.json
+OUT = os.environ.get("OUT", "bangsan_reel.mp4")
+scenes = json.load(open(os.path.join(HERE, SCRIPT), encoding="utf-8"))
 
 COVER = {  # chips + two-line headline, per scene that wants one
     "s1": (["반셀프", "르그랑 스위치", "사실 분들"], "르그랑 숨은 최저가", "판매처 공개"),
@@ -32,14 +34,15 @@ def dur(path):
 def overlay_html(s):
     e = html.escape
     parts = []
-    c = COVER.get(s["id"])
+    c = (s.get("chips"), *s["title"]) if "title" in s else COVER.get(s["id"])
     if c:
         chips, g, w = c
         if chips:
             parts.append("<div class=chips>" + "".join(f"<span>{e(x)}</span>" for x in chips) + "</div>")
-        parts.append(f"<div class=h><div class=g>{e(g)}</div><div>{e(w)}</div></div>")
+        gcls = "g" if s.get("green", True) else ""
+        parts.append(f"<div class=h><div class='{gcls}'>{e(g)}</div><div>{e(w)}</div></div>")
     if not s.get("cover"):
-        for i, line in enumerate(s["sub"][:2]):
+        for i, line in enumerate(s.get("sub", [])[:2]):
             parts.append(f"<div class='sub sub{i+1}'><span>{e(line)}</span></div>")
     parts.append("<div class=wm>BBIBBI_AROUND</div>")
     return f"""<!doctype html><meta charset=utf-8><style>
@@ -52,7 +55,7 @@ html,body{{margin:0;background:transparent}}
 .chips span{{background:#000;color:#fff;padding:6px 18px;width:max-content}}
 .chips span:nth-child(2){{margin-left:150px;color:#b6f26b}} .chips span:nth-child(3){{margin-left:300px}}
 .h{{position:absolute;top:450px;height:373px;left:110px;width:860px;display:flex;flex-direction:column;justify-content:center;text-align:center;
-  font-family:H;font-size:88px;line-height:1.3;color:#fff;-webkit-text-stroke:4px #111;paint-order:stroke fill;text-shadow:0 6px 18px rgba(0,0,0,.6)}}
+  font-family:H;font-size:88px;line-height:1.3;color:#fff;-webkit-text-stroke:9px #000;paint-order:stroke fill;text-shadow:0 6px 18px rgba(0,0,0,.7)}}
 .h .g{{color:#9cf25a}}
 .sub{{position:absolute;left:202px;width:678px;height:135px;display:flex;align-items:center;justify-content:center;text-align:center;
   font-family:H;font-size:54px;color:#fff;-webkit-text-stroke:7px #000;paint-order:stroke fill;text-shadow:0 3px 10px rgba(0,0,0,.85);white-space:nowrap}}
@@ -105,15 +108,26 @@ def media_clip(name, seconds, out, blur):
         run(["ffmpeg", "-y", "-i", src, "-vf", vf, "-frames:v", str(frames), "-an", out])
 
 
+def silence(sid, seconds):
+    out = os.path.join(B, f"{sid}_silent.wav")
+    run(["ffmpeg", "-y", "-f", "lavfi", "-t", f"{seconds:.3f}", "-i", "anullsrc=r=48000:cl=stereo", out])
+    return out
+
+
 def build_scene(s):
-    voice = trimmed_voice(s["id"])
-    total = dur(voice) + PAD
-    each = total / len(s["media"])
-    blur = bool(s.get("cover") or s.get("end"))
+    if "secs" in s:  # no narration: fixed length, silent track (music is added in the Instagram app)
+        total = float(s["secs"])
+        voice = silence(s["id"], total)
+    else:
+        voice = trimmed_voice(s["id"])
+        total = dur(voice) + PAD
+    n = len(s["media"])
+    weights = s.get("weights", [1] * n)
+    blur = s.get("blur", bool(s.get("cover") or s.get("end")))
     parts = []
     for i, m in enumerate(s["media"]):
         p = os.path.join(B, f"{s['id']}_{i}.mp4")
-        media_clip(m, each, p, blur)
+        media_clip(m, total * weights[i] / sum(weights), p, blur)
         parts.append(p)
     lst = os.path.join(B, f"{s['id']}_list.txt")
     open(lst, "w").write("".join(f"file '{p}'\n" for p in parts))
@@ -160,7 +174,7 @@ def main():
         outs.append(o)
     lst = os.path.join(B, "all.txt")
     open(lst, "w").write("".join(f"file '{o}'\n" for o in outs))
-    final = os.path.join(B, "bangsan_reel.mp4")
+    final = os.path.join(B, OUT)
     run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy",
          "-movflags", "+faststart", final])
     print("total", round(dur(final), 2), "s ->", final)
