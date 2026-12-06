@@ -18,6 +18,26 @@ PIN = ("<svg viewBox='0 0 24 32' width='{w}' height='{h}'><path d='M12 0C5.4 0 0
        "12-20.3C24 5.2 18.6 0 12 0z' fill='#ef3b36'/><circle cx='12' cy='11.5' r='4.6' fill='#fff'/></svg>")
 
 
+def clip(name, seconds, out, blur):
+    """Like media_clip, but a short video that runs out continues as a slow zoom on its last frame."""
+    if name.startswith("v"):
+        src = os.path.join(HERE, "media", name + ".mov")
+        usable = dur(src) * 3.0  # media_clip slows video at most 3x
+        if seconds > usable + 0.3:
+            head, tail = os.path.join(B, f"{name}_head.mp4"), os.path.join(B, f"{name}_tail.mp4")
+            media_clip(name, usable, head, blur)
+            last = f"p{name}_last"  # media_clip reads build/<p...>.png
+            run(["ffmpeg", "-y", "-sseof", "-0.1", "-i", src, "-frames:v", "1", "-vf",
+                 "scale=1210:2150:force_original_aspect_ratio=increase,crop=1210:2150",
+                 os.path.join(B, last + ".png")])
+            media_clip(last, seconds - usable, tail, blur)
+            lst = os.path.join(B, f"{name}_ht.txt")
+            open(lst, "w").write(f"file '{head}'\nfile '{tail}'\n")
+            run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", out])
+            return
+    media_clip(name, seconds, out, blur)
+
+
 def state_html(title, cap, loc):
     e = html.escape
     parts = []
@@ -92,7 +112,7 @@ def main():
         parts = []
         for i, m in enumerate(s["media"]):
             p = os.path.join(B, f"v2_{s['id']}_m{i}.mp4")
-            media_clip(m, T * w[i] / sum(w), p, s.get("blur", False))
+            clip(m, T * w[i] / sum(w), p, s.get("blur", False))
             parts.append(p)
         lst = os.path.join(B, f"v2_{s['id']}_list.txt")
         open(lst, "w").write("".join(f"file '{p}'\n" for p in parts))
