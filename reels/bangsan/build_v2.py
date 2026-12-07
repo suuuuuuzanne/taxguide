@@ -42,7 +42,10 @@ def state_html(title, cap, loc):
     e = html.escape
     parts = []
     if title:
-        parts.append(f"<div class=h><div>{e(title[0])}</div><div>{e(title[1])}</div></div>")
+        lines, chips, green = title
+        if chips:  # account cover style: stepped black label chips above the headline
+            parts.append("<div class=chips>" + "".join(f"<span>{e(x)}</span>" for x in chips) + "</div>")
+        parts.append(f"<div class=h><div class='{'g' if green else ''}'>{e(lines[0])}</div><div>{e(lines[1])}</div></div>")
     if loc:
         parts.append(f"<div class=loc>{PIN.format(w=58, h=78)}<div class=bar></div><div>"
                      f"<div class=ln>{e(loc['name'])}</div><div class=la>{e(loc['addr'])}</div></div></div>")
@@ -59,6 +62,10 @@ html,body{{margin:0;background:transparent}}
 .card{{position:relative;width:{W}px;height:{H}px;overflow:hidden}}
 .h{{position:absolute;top:560px;left:110px;width:860px;text-align:center;font-family:H;font-size:86px;line-height:1.3;color:#fff;
   -webkit-text-stroke:9px #000;paint-order:stroke fill;text-shadow:0 6px 18px rgba(0,0,0,.6)}}
+.chips{{position:absolute;top:330px;height:187px;left:202px;width:678px;display:flex;flex-direction:column;justify-content:space-between;font-family:M;font-size:40px}}
+.chips span{{background:#000;color:#fff;padding:6px 18px;width:max-content}}
+.chips span:nth-child(2){{margin-left:150px;color:#b6f26b}} .chips span:nth-child(3){{margin-left:300px}}
+.h .g{{color:#9cf25a}}
 .cap{{position:absolute;top:922px;left:150px;width:780px;height:135px;display:flex;align-items:center;justify-content:center}}
 .cap span{{font-family:C;font-size:50px;color:#fff;white-space:nowrap;display:inline-flex;align-items:center;gap:10px;
   text-shadow:0 0 6px rgba(0,0,0,.9),0 2px 3px rgba(0,0,0,.9),0 0 18px rgba(0,0,0,.6)}}
@@ -87,7 +94,8 @@ def states(s):
     for a, b_ in zip(marks, marks[1:]):
         mid = (a + b_) / 2
         cap = next((t for x, y, t in s.get("caps", []) if x <= mid < y), None)
-        title = s.get("title") if s.get("title") and mid < s.get("title_until", T) else None
+        title = ((s["title"], s.get("chips"), s.get("green", False))
+                 if s.get("title") and mid < s.get("title_until", T) else None)
         loc = s.get("loc") if s.get("loc") and mid >= s["loc"].get("from", 0.0) else None
         out.append((a, b_, title, cap, loc))
     return out
