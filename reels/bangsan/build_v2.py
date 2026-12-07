@@ -160,6 +160,57 @@ def export_subtitles(final):
         sheet.paste(im, (i % cols * w, i // cols * h))
     sheet.save(os.path.join(HERE, "storyboard.jpg"), quality=80)
     print("subtitles.srt, subtitles.md, storyboard.jpg written")
+    export_cuts()
+
+
+def export_cuts():
+    """cuts.jpg / cuts.md: every cut with its source (LIVE or photo) and time, plus grey slots
+    for scenes the story still needs (missing.json), so the user can find and send them."""
+    from PIL import Image, ImageDraw, ImageFont
+    font = lambda n: ImageFont.truetype(os.path.join(HERE, "..", "fonts", "HSJiptokki-Round.ttf"), n)
+    used = {m for s in scenes for m in s["media"]}
+    rows, t0 = [], 0.0
+    for s in scenes:
+        for i, (m, secs) in enumerate(zip(s["media"], timings(s))):
+            rows.append((t0, t0 + secs, m, os.path.join(B, f"v2_{s['id']}_m{i}.mp4")))
+            t0 += secs
+    mp = os.path.join(HERE, "missing.json")
+    missing = json.load(open(mp, encoding="utf-8")) if os.path.exists(mp) else []
+    w, h, cols = 240, 427, 6
+    tiles = len(rows) + len(missing)
+    sheet = Image.new("RGB", (cols * w, -(-tiles // cols) * (h + 70)), "white")
+    dr = ImageDraw.Draw(sheet)
+    for k, (a, b_, m, clipf) in enumerate(rows):
+        p = os.path.join(B, f"cut_{k:02d}.png")
+        run(["ffmpeg", "-y", "-ss", f"{(b_ - a) / 2:.3f}", "-i", clipf, "-frames:v", "1", "-vf", f"scale={w}:{h}", p])
+        x, y = k % cols * w, k // cols * (h + 70)
+        sheet.paste(Image.open(p).convert("RGB"), (x, y))
+        live = m.startswith("v")
+        dr.rectangle([x + 6, y + 6, x + 92, y + 40], fill="#ffe600" if live else "#ffffff")
+        dr.text((x + 12, y + 9), "LIVE" if live else "사진", fill="#000", font=font(24))
+        dr.text((x + 8, y + h + 6), f"{k + 1}. {a:.1f}-{b_:.1f}s", fill="#000", font=font(24))
+        dr.text((x + 8, y + h + 36), ("IMG_" + m[1:]) + (".mov" if live else ".jpg"), fill="#555", font=font(22))
+    for j, miss in enumerate(missing):
+        k = len(rows) + j
+        x, y = k % cols * w, k // cols * (h + 70)
+        dr.rectangle([x + 4, y + 4, x + w - 4, y + h - 4], fill="#d9d9d9", outline="#ff3b30", width=4)
+        dr.text((x + 16, y + 20), "없는 장면", fill="#ff3b30", font=font(30))
+        yy = y + 70
+        for line in miss["need"].split("\n"):
+            dr.text((x + 16, yy), line, fill="#000", font=font(24)); yy += 34
+        dr.text((x + 8, y + h + 6), f"+{j + 1}. {miss['where']}", fill="#ff3b30", font=font(22))
+    sheet.save(os.path.join(HERE, "cuts.jpg"), quality=85)
+    md = ["# 컷 목록", "", f"전체 {t0:.1f}초 · LIVE = 라이브포토 영상(원래 속도) · 사진 = 정지 사진", "",
+          "| # | 시간 | 종류 | 파일 |", "|---|---|---|---|"]
+    md += [f"| {k + 1} | {a:.1f}–{b_:.1f}s | {'LIVE' if m.startswith('v') else '사진'} | IMG_{m[1:]} |" for k, (a, b_, m, _) in enumerate(rows)]
+    if missing:
+        md += ["", "## 없는 장면 (찾아서 보내주세요)", ""] + [f"- **{x['where']}**: {x['need'].replace(chr(10), ' ')}" for x in missing]
+    have = sorted(f[:-4] for f in os.listdir(os.path.join(HERE, "media")) if f[0] in "pv")
+    unused = [f for f in have if f not in used]
+    if unused:
+        md += ["", "## 받았지만 안 쓴 소재", ""] + [f"- IMG_{f[1:]}" for f in unused]
+    open(os.path.join(HERE, "cuts.md"), "w", encoding="utf-8").write("\n".join(md) + "\n")
+    print("cuts.jpg, cuts.md written")
 
 
 if __name__ == "__main__":
