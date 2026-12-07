@@ -206,7 +206,7 @@ def export_cuts():
     if missing:
         md += ["", "## 없는 장면 (찾아서 보내주세요)", ""] + [f"- **{x['where']}**: {x['need'].replace(chr(10), ' ')}" for x in missing]
     have = sorted(f[:-4] for f in os.listdir(os.path.join(HERE, "media")) if f[0] in "pv")
-    unused = [f for f in have if f not in used]
+    unused = [f for f in have if f not in used and f + "s" not in used]
     if unused:
         md += ["", "## 받았지만 안 쓴 소재", ""] + [f"- IMG_{f[1:]}" for f in unused]
     open(os.path.join(HERE, "cuts.md"), "w", encoding="utf-8").write("\n".join(md) + "\n")
