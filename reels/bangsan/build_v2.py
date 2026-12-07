@@ -12,11 +12,13 @@ W, H, FPS, B, run, dur, media_clip = b1.W, b1.H, b1.FPS, b1.B, b1.run, b1.dur, b
 
 SCRIPT = os.environ.get("SCRIPT", "script_v2.json")
 OUT = os.environ.get("OUT", "bangsan_v2.mp4")
+TEXT = os.environ.get("TEXT", "1") != "0"   # TEXT=0: video only (watermark kept), subtitles exported as a proposal
+ZOOM = float(os.environ.get("ZOOM", "0"))
 scenes = json.load(open(os.path.join(HERE, SCRIPT), encoding="utf-8"))
 
 def clip(name, seconds, out):
-    """Photos get the light push-in from media_clip; videos (Live Photos) play as they are, 1x."""
-    media_clip(name, seconds, out, False)
+    """Photos stay still (ZOOM=0, default) or push in slightly; videos (Live Photos) play as they are, 1x."""
+    media_clip(name, seconds, out, False, zoom=ZOOM)
 
 
 def timings(s):
@@ -72,6 +74,8 @@ def plan_states(s):
     marks = sorted(m for m in marks if 0 <= m <= T)
     out = []
     for a, b_ in zip(marks, marks[1:]):
+        if b_ - a < 0.02:  # rounding sliver
+            continue
         mid = (a + b_) / 2
         cap = next((t for x, y, t in s.get("caps", []) if x <= mid < y), None)
         key = next((k for k in keys if k.get("from", 0.0) <= mid < k.get("to", T)), None)
@@ -85,7 +89,7 @@ def main():
         plan[s["id"]] = plan_states(s)
         for k, (a, b_, key, cap, hook) in enumerate(plan[s["id"]]):
             name = f"v2_{s['id']}_{k}"
-            open(os.path.join(B, name + ".html"), "w", encoding="utf-8").write(state_html(key, cap, hook))
+            open(os.path.join(B, name + ".html"), "w", encoding="utf-8").write(state_html(key, cap, hook) if TEXT else state_html(None, None, False))
             jobs.append(name)
     js = os.path.join(B, "shot.js")
     open(js, "w").write(b1.SHOT_JS)
@@ -137,7 +141,7 @@ def export_subtitles(final):
     srt = "".join(f"{i}\n{ts(a)} --> {ts(b_)}\n{(k + chr(10)) if k else ''}{c}\n\n"
                   for i, (a, b_, _, k, c) in enumerate(rows, 1))
     open(os.path.join(HERE, "subtitles.srt"), "w", encoding="utf-8").write(srt)
-    md = [f"# 영상 자막 타임라인 — {OUT}", "", f"전체 길이: {t0:.1f}초 · 무음(음악은 앱에서 추가) · 프레임 {len(rows)}컷은 storyboard.jpg 순서와 같아요", "",
+    md = [f"# 영상 자막 타임라인 — {OUT}", "", f"전체 길이: {t0:.1f}초 · 무음(음악은 앱에서 추가) · " + ("자막 영상에 적용됨" if TEXT else "**자막 제안 — 아직 영상에 안 넣음** (TEXT=1로 빌드하면 들어가요)") + f" · 프레임 {len(rows)}컷은 storyboard.jpg 순서와 같아요", "",
           "| # | 시간 | 장면 | 큰 키워드 | 자막 |", "|---|---|---|---|---|"]
     md += [f"| {i} | {a:.1f}–{b_:.1f}s | {sid} | {k} | {c} |" for i, (a, b_, sid, k, c) in enumerate(rows, 1)]
     open(os.path.join(HERE, "subtitles.md"), "w", encoding="utf-8").write("\n".join(md) + "\n")

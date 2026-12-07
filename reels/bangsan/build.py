@@ -93,12 +93,12 @@ def trimmed_voice(sid):
     return out
 
 
-def media_clip(name, seconds, out, blur):
+def media_clip(name, seconds, out, blur, zoom=0.06):
     look = ",boxblur=14:2,eq=brightness=-0.22" if blur else ""
     frames = max(1, round(seconds * FPS))
     if name.startswith("p"):
         src = os.path.join(B, name + ".png")
-        vf = (f"zoompan=z='1+0.06*on/{frames}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
+        vf = (f"zoompan=z='1+{zoom}*on/{frames}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
               f":d={frames}:s={W}x{H}:fps={FPS}{look},scale=out_color_matrix=bt709:out_range=tv,format=yuv420p")
         run(["ffmpeg", "-y", "-loop", "1", "-i", src, "-vf", vf, "-frames:v", str(frames), "-an", out])
     else:
