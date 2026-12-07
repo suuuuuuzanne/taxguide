@@ -14,24 +14,21 @@ SCRIPT = os.environ.get("SCRIPT", "script_v2.json")
 OUT = os.environ.get("OUT", "bangsan_v2.mp4")
 scenes = json.load(open(os.path.join(HERE, SCRIPT), encoding="utf-8"))
 
-def clip(name, seconds, out, blur):
-    """Like media_clip, but a short video that runs out continues as a slow zoom on its last frame."""
-    if name.startswith("v"):
-        src = os.path.join(HERE, "media", name + ".mov")
-        usable = dur(src) * 3.0  # media_clip slows video at most 3x
-        if seconds > usable + 0.3:
-            head, tail = os.path.join(B, f"{name}_head.mp4"), os.path.join(B, f"{name}_tail.mp4")
-            media_clip(name, usable, head, blur)
-            last = f"p{name}_last"  # media_clip reads build/<p...>.png
-            run(["ffmpeg", "-y", "-sseof", "-0.1", "-i", src, "-frames:v", "1", "-vf",
-                 "scale=1210:2150:force_original_aspect_ratio=increase,crop=1210:2150",
-                 os.path.join(B, last + ".png")])
-            media_clip(last, seconds - usable, tail, blur)
-            lst = os.path.join(B, f"{name}_ht.txt")
-            open(lst, "w").write(f"file '{head}'\nfile '{tail}'\n")
-            run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", out])
-            return
-    media_clip(name, seconds, out, blur)
+def clip(name, seconds, out):
+    """Photos get the light push-in from media_clip; videos (Live Photos) play as they are, 1x."""
+    media_clip(name, seconds, out, False)
+
+
+def timings(s):
+    """Videos keep their own length; photos share the rest of the scene by weight."""
+    T = float(s["secs"])
+    vids = {m: dur(os.path.join(HERE, "media", m + ".mov")) for m in s["media"] if m.startswith("v")}
+    w = s.get("weights", [1] * len(s["media"]))
+    pw = sum(wi for m, wi in zip(s["media"], w) if not m.startswith("v"))
+    rest = T - sum(vids.values())
+    if rest < -0.05 or (pw == 0 and rest > 0.05):
+        raise SystemExit(f"{s['id']}: secs {T} does not fit video lengths {vids}")
+    return [vids[m] if m in vids else rest * wi / pw for m, wi in zip(s["media"], w)]
 
 
 def state_html(key, cap, hook):
@@ -97,11 +94,10 @@ def main():
     outs = []
     for s in scenes:
         T = float(s["secs"])
-        w = s.get("weights", [1] * len(s["media"]))
         parts = []
-        for i, m in enumerate(s["media"]):
+        for i, (m, secs) in enumerate(zip(s["media"], timings(s))):
             p = os.path.join(B, f"v2_{s['id']}_m{i}.mp4")
-            clip(m, T * w[i] / sum(w), p, s.get("blur", False))
+            clip(m, secs, p)
             parts.append(p)
         lst = os.path.join(B, f"v2_{s['id']}_list.txt")
         open(lst, "w").write("".join(f"file '{p}'\n" for p in parts))
