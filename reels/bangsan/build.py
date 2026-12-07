@@ -8,6 +8,7 @@ Layout follows ../template/cover.html (Instagram 9:16 safe zones).
 import json, os, subprocess, html, sys
 
 W, H, FPS = 1080, 1920, 30
+TAGS = ["-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv"]
 PAD = 0.35  # silence after each narration line
 HERE = os.path.dirname(os.path.abspath(__file__))
 B = os.path.join(HERE, "build")
@@ -98,12 +99,14 @@ def media_clip(name, seconds, out, blur):
     if name.startswith("p"):
         src = os.path.join(B, name + ".png")
         vf = (f"zoompan=z='1+0.06*on/{frames}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
-              f":d={frames}:s={W}x{H}:fps={FPS}{look},format=yuv420p")
+              f":d={frames}:s={W}x{H}:fps={FPS}{look},scale=out_color_matrix=bt709:out_range=tv,format=yuv420p")
         run(["ffmpeg", "-y", "-loop", "1", "-i", src, "-vf", vf, "-frames:v", str(frames), "-an", out])
     else:
         src = os.path.join(HERE, "media", name + ".mov")
         slow = min(3.0, max(1.0, seconds / dur(src)))
-        vf = (f"setpts={slow:.3f}*PTS,scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
+        vf = ("zscale=primariesin=smpte432:matrixin=170m:transferin=709:rangein=full:"
+              "primaries=709:matrix=709:transfer=709:range=limited,format=yuv420p,"
+              f"setpts={slow:.3f}*PTS,scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
               f"fps={FPS},tpad=stop_mode=clone:stop_duration={seconds:.2f}{look},format=yuv420p")
         run(["ffmpeg", "-y", "-i", src, "-vf", vf, "-frames:v", str(frames), "-an", out])
 
@@ -136,7 +139,7 @@ def build_scene(s):
          "-i", os.path.join(B, f"ov_{s['id']}.png"), "-i", voice,
          "-filter_complex", f"[0:v][1:v]overlay=0:0,format=yuv420p[v];[2:a]apad=whole_dur={total:.3f}[a]",
          "-map", "[v]", "-map", "[a]", "-t", f"{total:.3f}",
-         "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-r", str(FPS),
+         "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-r", str(FPS), *TAGS,
          "-c:a", "aac", "-b:a", "160k", "-ar", "48000", out])
     return out, total
 
