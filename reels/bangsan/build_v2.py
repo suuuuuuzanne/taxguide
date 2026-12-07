@@ -60,7 +60,7 @@ for(const d of document.querySelectorAll('.cap')){{let f=parseFloat(getComputedS
   while(d.scrollWidth>900&&f>34){{f-=2;d.style.fontSize=f+'px'}}}}document.body.dataset.ready=1}})</script>"""
 
 
-def states(s):
+def plan_states(s):
     """Cut the scene into intervals where the visible overlay stays the same."""
     T = float(s["secs"])
     keys = s.get("keys", [])
@@ -82,7 +82,7 @@ def states(s):
 def main():
     jobs, plan = [], {}
     for s in scenes:
-        plan[s["id"]] = states(s)
+        plan[s["id"]] = plan_states(s)
         for k, (a, b_, key, cap, hook) in enumerate(plan[s["id"]]):
             name = f"v2_{s['id']}_{k}"
             open(os.path.join(B, name + ".html"), "w", encoding="utf-8").write(state_html(key, cap, hook))
@@ -122,6 +122,40 @@ def main():
     final = os.path.join(B, OUT)
     run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", "-movflags", "+faststart", final])
     print("total", round(dur(final), 2), "s ->", final)
+    export_subtitles(final)
+
+
+def export_subtitles(final):
+    """Write the on-screen text as a timeline (subtitles.srt / subtitles.md) and a storyboard
+    image with one frame per text state. The caption writer works from these files."""
+    rows, t0 = [], 0.0
+    for s in scenes:
+        for a, b_, key, cap, _ in plan_states(s):
+            rows.append((t0 + a, t0 + b_, s["id"], key["text"] if key else "", cap or ""))
+        t0 += float(s["secs"])
+    ts = lambda x: f"{int(x // 3600):02d}:{int(x % 3600 // 60):02d}:{int(x % 60):02d},{round(x % 1 * 1000) % 1000:03d}"
+    srt = "".join(f"{i}\n{ts(a)} --> {ts(b_)}\n{(k + chr(10)) if k else ''}{c}\n\n"
+                  for i, (a, b_, _, k, c) in enumerate(rows, 1))
+    open(os.path.join(HERE, "subtitles.srt"), "w", encoding="utf-8").write(srt)
+    md = [f"# 영상 자막 타임라인 — {OUT}", "", f"전체 길이: {t0:.1f}초 · 무음(음악은 앱에서 추가) · 프레임 {len(rows)}컷은 storyboard.jpg 순서와 같아요", "",
+          "| # | 시간 | 장면 | 큰 키워드 | 자막 |", "|---|---|---|---|---|"]
+    md += [f"| {i} | {a:.1f}–{b_:.1f}s | {sid} | {k} | {c} |" for i, (a, b_, sid, k, c) in enumerate(rows, 1)]
+    open(os.path.join(HERE, "subtitles.md"), "w", encoding="utf-8").write("\n".join(md) + "\n")
+    thumbs = []
+    for i, (a, b_, *_r) in enumerate(rows):
+        p = os.path.join(B, f"sb_{i:02d}.png")
+        run(["ffmpeg", "-y", "-ss", f"{(a + b_) / 2:.3f}", "-i", final, "-frames:v", "1", "-vf", "scale=216:384", p])
+        thumbs.append(p)
+    from PIL import Image  # contact sheet, 6 per row, numbered like subtitles.md
+    from PIL import ImageDraw
+    cols, w, h = 6, 216, 384
+    sheet = Image.new("RGB", (cols * w, -(-len(thumbs) // cols) * h), "black")
+    for i, p in enumerate(thumbs):
+        im = Image.open(p).convert("RGB")
+        ImageDraw.Draw(im).text((8, 6), str(i + 1), fill="#ffe600")
+        sheet.paste(im, (i % cols * w, i // cols * h))
+    sheet.save(os.path.join(HERE, "storyboard.jpg"), quality=80)
+    print("subtitles.srt, subtitles.md, storyboard.jpg written")
 
 
 if __name__ == "__main__":
