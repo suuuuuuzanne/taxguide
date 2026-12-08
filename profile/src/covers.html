@@ -1,0 +1,77 @@
+<!doctype html><meta charset=utf-8>
+<link rel=stylesheet href="bhs/package/400.css">
+<style>
+@font-face{font-family:P;src:url(pre/package/dist/web/static/woff2/Pretendard-Black.woff2);font-weight:900}
+@font-face{font-family:P;src:url(pre/package/dist/web/static/woff2/Pretendard-ExtraBold.woff2);font-weight:800}
+@font-face{font-family:P;src:url(pre/package/dist/web/static/woff2/Pretendard-Bold.woff2);font-weight:700}
+@font-face{font-family:P;src:url(pre/package/dist/web/static/woff2/Pretendard-Medium.woff2);font-weight:500}
+:root{--lime:#d4ff00;--yel:#ffe600;--ink:#111;--paper:#f4f1ec}
+html,body{margin:0;background:#fff;font-family:P}
+.page{width:1110px;padding:40px 0 30px}
+.head{padding:0 40px 26px;font-family:P}
+.head b{font-size:40px;font-weight:900;color:#111}
+.head p{margin:8px 0 0;font-size:24px;font-weight:500;color:#555;line-height:1.45}
+.grid{display:flex;gap:3px}
+.tile{width:368px;height:491px;overflow:hidden;position:relative}
+/* full 1080x1920 cover, scaled; profile grid shows the 3:4 middle (y 240-1680) */
+.cover{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;
+  transform:scale(.3407) translateY(-240px);overflow:hidden;background:#222}
+.bg{position:absolute;inset:0;background-size:cover;background-position:center}
+.blur{inset:-60px;filter:blur(26px) brightness(.55)}
+.dim::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 35%,#0008)}
+.wm{position:absolute;top:1430px;left:0;right:0;text-align:center;font:700 30px P;letter-spacing:4px;color:#fff9}
+
+/* 1. 형광 키워드 */
+.c1 .kw{position:absolute;top:330px;left:90px;right:90px;text-align:center;font-family:'Black Han Sans';font-size:150px;line-height:1.05;
+  color:var(--lime);-webkit-text-stroke:14px #000;paint-order:stroke fill}
+.c1 .kw.y{color:var(--yel)}
+.c1 .hook{position:absolute;top:560px;left:110px;right:110px;text-align:center;font:900 72px/1.3 P;color:#fff;
+  -webkit-text-stroke:8px #000;paint-order:stroke fill}
+
+/* 2. 블랙 칩 + 연두 헤드라인 (고정 1번 릴스 스타일) */
+.c2 .chips{position:absolute;top:300px;left:150px;display:flex;flex-direction:column;gap:22px;font:800 46px P}
+.c2 .chips span{background:#000;color:#fff;padding:8px 22px;width:max-content}
+.c2 .chips span:nth-child(2){margin-left:170px;color:var(--lime)}
+.c2 .h{position:absolute;top:620px;left:90px;right:90px;text-align:center;font:900 100px/1.25 P;color:#fff;
+  -webkit-text-stroke:8px #000;paint-order:stroke fill;text-shadow:0 8px 24px #0009}
+.c2 .h .g{color:var(--lime)}
+
+/* 3. 시리즈 띠 */
+.c3 .band{position:absolute;top:300px;left:0;right:0;background:#000;padding:26px 0 30px;text-align:center}
+.c3 .ep{font:800 40px P;color:var(--yel);letter-spacing:2px}
+.c3 .t{font:900 96px/1.2 P;color:#fff;margin-top:8px}
+.c3 .tag{position:absolute;top:1280px;left:50%;transform:translateX(-50%);background:var(--yel);color:#000;font:800 48px P;padding:12px 34px;border-radius:60px;white-space:nowrap}
+
+/* 4. 미니멀 페이퍼 (리빙템 확장용) */
+.c4 .cover{background:var(--paper)}
+.c4 .photo{position:absolute;top:700px;left:170px;right:170px;height:820px;background-size:cover;background-position:center}
+.c4 .small{position:absolute;top:310px;left:0;right:0;text-align:center;font:700 40px P;color:#8a8170;letter-spacing:3px}
+.c4 .t{position:absolute;top:380px;left:0;right:0;text-align:center;font:900 92px/1.15 P;color:#1e1b17}
+.c4 .t i{font-style:normal;background:linear-gradient(transparent 58%,var(--lime) 58%)}
+.c4 .wm{color:#1e1b1766;top:1570px}
+</style>
+<div class=page id=root></div>
+<script>
+const c=+new URLSearchParams(location.search).get('c')||1;
+const items=[
+ {img:'f14.jpg',kw:'공정 순서',hook:'이렇게만 해보세요',chips:['반셀프','인테리어 하는 분들'],h:['<span class=g>인테리어 공정 순서</span>','이렇게만 해보세요'],ep:'반셀프 일기 Ep.01',t:'인테리어<br>공정 순서',tag:'저장 필수',small:'SELF INTERIOR',t4:'공정 순서<br><i>이렇게만</i>'},
+ {img:'f1.jpg',kw:'르그랑',hook:'숨은 판매처 아세요?',chips:['방산시장','셀인 하는 분들'],h:['<span class=g>르그랑 숨은 판매처</span>','방산시장 골목 안'],ep:'을지로 구매처 #01',t:'르그랑<br>숨은 판매처',tag:'방산시장',small:'WHERE TO BUY',t4:'르그랑<br><i>숨은 판매처</i>'},
+ {img:'f12.jpg',kw:'리빙템',hook:'셀인하고 진짜 산 것',chips:['살림템','신혼집 꾸미는 분들'],h:['<span class=g>셀인하고 진짜 산</span>','리빙템 TOP 5'],ep:'리빙템 리뷰 #01',t:'셀인하고<br>진짜 산 리빙템',tag:'TOP 5',small:'LIVING ITEM',t4:'진짜 산<br><i>리빙템</i>'},
+];
+const meta={
+ 1:['시안 1 · 형광 키워드','영상 첫 장면과 같은 스타일(큰 키워드 + 흰 훅 문장). 커버와 영상이 한 몸처럼 이어져요. 키워드 색만 바꿔 시리즈 구분.'],
+ 2:['시안 2 · 블랙 칩 + 연두 헤드라인','16.5만 고정 릴스 스타일을 기준으로 통일. 흐린 배경이라 어떤 사진이든 글씨가 잘 읽혀요.'],
+ 3:['시안 3 · 시리즈 띠','검정 띠에 시리즈 번호(Ep.01) + 제목. 그리드에서 줄이 맞아 가장 정돈돼 보이고, 다음 편을 기대하게 해요.'],
+ 4:['시안 4 · 미니멀 페이퍼','베이지 배경 + 사진 카드 + 형광 밑줄. 리빙 크리에이터 쪽 감성으로 넓힐 때. 정보 느낌은 가장 약해요.'],
+}[c];
+let html=`<div class=head><b>${meta[0]}</b><p>${meta[1]}</p></div><div class="grid c${c}">`;
+for(const d of items){
+ let in_='';
+ if(c==1) in_=`<div class="bg dim" style="background-image:url(${d.img})"></div><div class="kw${d.kw=='르그랑'?'':' y'}">${d.kw}</div><div class=hook>${d.hook}</div>`;
+ if(c==2) in_=`<div class="bg blur" style="background-image:url(${d.img})"></div><div class=chips>${d.chips.map(s=>`<span>${s}</span>`).join('')}</div><div class=h>${d.h.map(s=>`<div>${s}</div>`).join('')}</div>`;
+ if(c==3) in_=`<div class="bg dim" style="background-image:url(${d.img})"></div><div class=band><div class=ep>${d.ep}</div><div class=t>${d.t}</div></div><div class=tag>${d.tag}</div>`;
+ if(c==4) in_=`<div class=small>${d.small}</div><div class=t>${d.t4}</div><div class=photo style="background-image:url(${d.img})"></div>`;
+ html+=`<div class=tile><div class=cover>${in_}<div class=wm>BBIBBI_AROUND</div></div></div>`;
+}
+document.getElementById('root').innerHTML=html+'</div>';
+</script>

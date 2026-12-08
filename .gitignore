@@ -2,3 +2,8 @@ reels/fonts/
 reels/bangsan/media/
 reels/bangsan/build/
 __pycache__/
+profile/src/bhs/
+profile/src/pre/
+profile/src/f2/
+profile/src/*.tgz
+profile/src/*.png
