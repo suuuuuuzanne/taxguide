@@ -19,6 +19,8 @@
 | 릴스 템플릿 (인스타 안전영역) | ✅ 완료 | `reels/template/cover.html` (`?guide=1`로 안전영역 표시) |
 | 방산시장 르그랑 릴스 (사용자 편집본 25초) | 🔄 자막(Paperlogy)+사용자 음성만, 원래 소리·큰 제목·워터마크 제거 → 사용자 확인 대기 (BGM·제목은 사용자가 직접) | `reels/bangsan/build/bangsan_user_sub.mp4` |
 | 방산시장 릴스 캡션 | 🔄 삼원전기 비교판 초안 완료 → 가격(○○원) 채우기·사용자 수정 대기 | `reels/bangsan/caption.md` |
+| 방산시장 네이버 블로그 글 | 🔄 뼈대 완료(제목 후보·소제목·사진 위치·태그·○○ 목록) → 최종 자막·캡션 받으면 완성 | `blog/bangsan-legrand.md` (블로그 세션) |
+| 방산시장 노션 페이지 (블로그 대체 공유용) | 🔄 구성 초안 완료 → 최종 자막·캡션 받으면 노션 비공개 초안 생성 (노션 전용 세션) | `reels/bangsan/notion_draft.md` |
 | 인스타 스킬 연결 | Social Media Skills ✅ / Posty ⏸ OAuth 필요 | 아래 5번 |
 | 프로필 세팅 (소개글·릴스 커버·하이라이트) | 🔄 하이라이트 ✅ 확정(베이지·아이콘만) / 소개글 안1·2 선택 대기 (프로필 세션) / 릴스 커버 3차 시안(E~G) 추가 → A~G 중 선택 대기 (**커버 전용 세션**) | `profile/` (README에 결정 내용) |
 
@@ -125,12 +127,16 @@ python3 -I build_v2.py          # 자막까지 넣은 최종본 → build/bangsa
 | 이 세션 (`session_01WRngj3pdhC47c6D4B4vcs5`) | 영상 편집·자막 |
 | 하위 세션 "인스타 캡션 작성 — 방산시장 르그랑 릴스" (`session_01WRngj25tQkkqLw6NqkgwMs`) | 캡션 작성 전용 |
 
+| 블로그 세션 (`session_01WRngj2Vt3ernsywKFUBYXg`) | 네이버 블로그 글 작성 (업로드는 사용자). 조율 세션(`session_01WRngj33nggdET5GhU55Eh8`)이 최종 자막·캡션을 보내면 완성 |
+
 두 세션 모두 같은 브랜치에 푸시해요. 푸시 전에 `git fetch` + `merge`.
 
 ---
 
 ## 7. 다음 할 일
 
+- [ ] 블로그: 조율 세션에서 최종 자막·캡션 받으면 `blog/bangsan-legrand.md` 완성 (파일 안 ○○ 목록 채우기, 가격 근거 없으면 비교 섹션 삭제)
+- [ ] 노션 페이지: 조율 세션이 최종 자막·캡션 보내면 `notion_draft.md` 기준으로 노션 비공개 초안 생성 → 링크 공유. 전화번호 게시 여부·구매 품목/가격 확인 필요
 - [ ] 새 버전 확인(Paperlogy 자막, 음성만, 끊김 수정) → 사용자가 BGM·제목 텍스트 직접 추가
 - [ ] 영상 최종 확정되면 조율 세션(session_01WRngj33nggdET5GhU55Eh8)에 send_message로 알리기 — 블로그 세션 session_01WRngj2Vt3ernsywKFUBYXg(`blog/bangsan-legrand.md`), 노션 세션 session_01WRngj4GcPFQdNNTMyoVMXo(`reels/bangsan/notion_draft.md`): 최종 영상 경로·브랜치·커밋, caption.md 경로, 자막 전문, 빈 값(가격 ○○ 등)
 - [ ] 음성 버전 확인: 15.5–17.8s 무음 2.2초(문 장면), '주문해주십니다' 말투, 마지막 문장이 영상 끝(24.9s)에 딱 붙음
@@ -159,6 +165,8 @@ python3 -I build_v2.py          # 자막까지 넣은 최종본 → build/bangsa
 - [ ] 6월 1일 캐러셀: 금액 표 위택스·세무사 확인 후 게시
 
 ## 8. 진행 기록 (최신이 위)
+- **12-08** (블로그 세션) 네이버 블로그 글 뼈대 작성: 제목 후보 3, 소제목 7, 사진·영상 위치(script_v2.json 기준), 태그 후보, 미확정 ○○ 11개 → `blog/bangsan-legrand.md`
+- **12-08** (노션 세션) 블로그 대체용 노션 페이지 구성 초안 작성(`reels/bangsan/notion_draft.md`), Notion 커넥터 연결 확인. 미확정 값은 ○○
 - **12-08** (릴스 커버 세션) 2차 시안 A~D 전달 → 사용자가 오늘의집 피드·본인 블로그형 커버를 레퍼런스로 줌 → 3차 E 매거진 피드 / F 블로그 왼쪽 / G 블로그 가운데 제작 (`profile/preview/v3_*`). 선택 대기
 - **12-08** 캡션을 사용자 편집본(25.0초, subtitles_user.md) 기준으로 재작성: "대부분 다 있음·없는 건 주문" 정보 추가, 가격은 여전히 `○○원` 자리표시
 - **12-08** 사용자 요청으로 릴스 커버 제작을 커버 전용 세션으로 분리
