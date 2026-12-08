@@ -17,7 +17,7 @@
 | 세금 가이드 페이지 오류 수정 | ✅ 완료 | `index.html` |
 | 6월 1일 과세기준일 캐러셀 + 캡션 초안 | ✅ 초안 완료 (금액 표는 재확인 필요) | `drafts/instagram-0601-carousel.md` |
 | 릴스 템플릿 (인스타 안전영역) | ✅ 완료 | `reels/template/cover.html` (`?guide=1`로 안전영역 표시) |
-| 방산시장 르그랑 릴스 (무음, 26.9초) | 🔄 자막 없는 영상본 완료 → 자막 제안 확인 대기 | `reels/bangsan/` |
+| 방산시장 르그랑 릴스 (사용자 편집본 25초) | 🔄 자막(Paperlogy)+사용자 음성만, 원래 소리·큰 제목·워터마크 제거 → 사용자 확인 대기 (BGM·제목은 사용자가 직접) | `reels/bangsan/build/bangsan_user_sub.mp4` |
 | 방산시장 릴스 캡션 | 🔄 삼원전기 비교판 초안 완료 → 가격(○○원) 채우기·사용자 수정 대기 | `reels/bangsan/caption.md` |
 | 인스타 스킬 연결 | Social Media Skills ✅ / Posty ⏸ OAuth 필요 | 아래 5번 |
 | 프로필 세팅 (소개글·릴스 커버·하이라이트) | 🔄 시안 완료 → 사용자 선택 대기, **별도 프로필 세션에서 진행** | `profile/` (README에 결정 내용) |
@@ -56,7 +56,7 @@
 
 | 파일 | 설명 | git |
 |---|---|---|
-| `build_user.py` + `script_user.json` | **현재 기준.** 사용자가 직접 만든 라이브 편집본(`media/user_edit.mov`, 25초)에 자막만 얹음 → `build/bangsan_user_sub.mp4`, `subtitles_user.md` | ✅ |
+| `build_user.py` + `script_user.json` | **현재 기준.** 사용자가 직접 만든 라이브 편집본(`media/user_edit_cfr.mov`, 24.97초 30fps)에 **자막(Paperlogy 7Bold 52px / 훅 8ExtraBold 68px)과 사용자 음성만** 얹음. 원래 영상 소리·큰 키워드·워터마크 없음 → `build/bangsan_user_sub.mp4`, `subtitles_user.md`. 실행: `cd reels/bangsan && python3 -I build_user.py` | ✅ |
 | `build_v2.py` | 사진·라이브 소재로 직접 편집하는 빌드 (사용자 편집본 이전 방식) | ✅ |
 | `script_v2.json` | 장면·자막·키워드 구성 (이것만 고치면 영상이 바뀜) | ✅ |
 | `subtitles.md` / `.srt` | 빌드할 때 자동 생성되는 자막 타임라인 | ✅ |
@@ -67,6 +67,7 @@
 | `build.py` | 공용 함수 + 나레이션 버전 빌드 (`script.json`) | ✅ |
 | `narration.md` | 녹음용 대본 (나레이션 버전, 현재 안 씀) | ✅ |
 | `script_silent.json` | 예전 큰 제목 버전 (안 씀) | ✅ |
+| `media/user_edit_cfr.mov` | 사용자 편집본 2파트를 **재인코딩으로 30fps 고정** 이어붙인 것. `-c copy`로 이은 `user_edit.mov`는 이음매(10.2s) 타임스탬프가 깨져 끊겨 보였음 → 쓰지 말 것. 만드는 법: `ffmpeg -i 파트1 -i 파트2 -filter_complex "[0:v]fps=30,setpts=PTS-STARTPTS[a];[1:v]fps=30,setpts=PTS-STARTPTS[b];[a][b]concat=n=2:v=1:a=0,format=yuvj420p[v]" -map "[v]" -c:v libx264 -crf 10 -color_range pc -colorspace bt709 media/user_edit_cfr.mov` | ❌ |
 | `media/` | 원본 사진(p*.jpg)·라이브(v*.mov). 구글 드라이브 '릴스용/에스피전기' 폴더가 원본 보관처. v0523s.mov = v0523(삼원전기 앞)을 간판만 남게 잘라 행인 얼굴 제외, 라이브포토 5개(v0171, v0173, v0655, v0659, v0667.mov) | ❌ 용량·개인정보로 제외 |
 | `build/` | 중간 파일, 결과 `build/bangsan_v2.mp4` | ❌ |
 
@@ -130,6 +131,7 @@ python3 -I build_v2.py          # 자막까지 넣은 최종본 → build/bangsa
 
 ## 7. 다음 할 일
 
+- [ ] 새 버전 확인(Paperlogy 자막, 음성만, 끊김 수정) → 사용자가 BGM·제목 텍스트 직접 추가
 - [ ] 음성 버전 확인: 15.5–17.8s 무음 2.2초(문 장면), '주문해주십니다' 말투, 마지막 문장이 영상 끝(24.9s)에 딱 붙음
 - [ ] 프로필: 릴스 커버 2차 시안(A~D) 중 선택 → 1080×1920 템플릿, 하이라이트 V1~V3 선택, 소개글 확정 (프로필 세션)
 - [ ] 사용자 편집본 위 자막(subtitles_user.md) 확인 → 수정 반영
@@ -156,6 +158,7 @@ python3 -I build_v2.py          # 자막까지 넣은 최종본 → build/bangsa
 
 ## 8. 진행 기록 (최신이 위)
 
+- **12-08** 사용자 요청 반영: 자막 폰트 Paperlogy로, 원래 영상 소리 전부 제거(음성만), 큰 키워드·BBIBBI_AROUND 워터마크 제거. 끊김 원인 = 두 파트를 `-c copy`로 이은 이음매(10.2s) 타임스탬프 깨짐 → 30fps 재인코딩으로 다시 이음(749프레임 간격 균일 확인). 1~3프레임 '튐' 의심 구간은 확인해 보니 정상 컷 전환
 - **12-08** 사용자 음성(CapCut TTS, 화면녹화 2개 — 이음매 겹침·누락 없음) 받아 `media/voice_user.wav`로 이어붙임. 14문장을 각 컷 시작에 맞춰 배치(script_user.json `voice.lines`), 원래 영상 소리는 35%로 깔고 자막을 음성 문구·타이밍으로 교체
 - **12-08** 프로필 세팅 제안(이름·소개글·고정·하이라이트), 릴스 커버 시안 1차 4개·2차 4개, 하이라이트 커버 3종×5개 제작 → `profile/`로 옮기고 프로필 전용 세션으로 이관
 - **12-07** 자막 수정: 주소 자막 삭제, "르그랑 제품 대부분 다 있고 / 없는 제품도 사장님께 보여드리면 / 주문해주신대요" 추가 (사용자 요청)
