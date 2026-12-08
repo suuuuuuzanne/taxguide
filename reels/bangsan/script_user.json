@@ -1,28 +1,8 @@
 {
- "video": "media/user_edit.mov",
+ "video": "media/user_edit_cfr.mov",
  "secs": 25.0,
  "note": "사용자가 직접 편집한 라이브 영상(2개로 나눠 보낸 것을 이어붙임)에 자막만 얹음. 시간은 그 영상의 컷 기준.",
- "keys": [
-  {
-   "text": "르그랑",
-   "color": "#d4ff00",
-   "from": 0.0,
-   "to": 3.95
-  },
-  {
-   "text": "에스피전기",
-   "color": "#ffe600",
-   "from": 12.4,
-   "to": 17.75
-  },
-  {
-   "text": "비 교",
-   "color": "#ffe600",
-   "from": 21.5,
-   "to": 23.18,
-   "spacing": 40
-  }
- ],
+ "keys": [],
  "hook_until": 3.95,
  "caps": [
   [
@@ -175,6 +155,6 @@
     23.18
    ]
   ],
-  "ambient_volume": 0.35
+  "ambient_volume": 0
  }
 }
