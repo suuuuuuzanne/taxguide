@@ -1,0 +1,89 @@
+<!doctype html><meta charset=utf-8>
+<link rel=stylesheet href="f2/fontsource-gowun-batang-5.3.1/package/700.css">
+<link rel=stylesheet href="f2/fontsource-dm-serif-display-5.3.1/package/400.css">
+<link rel=stylesheet href="f2/fontsource-dm-serif-display-5.3.1/package/400-italic.css">
+<style>
+@font-face{font-family:P;src:url(pre/package/dist/web/static/woff2/Pretendard-Black.woff2);font-weight:900}
+@font-face{font-family:P;src:url(pre/package/dist/web/static/woff2/Pretendard-ExtraBold.woff2);font-weight:800}
+@font-face{font-family:P;src:url(pre/package/dist/web/static/woff2/Pretendard-Bold.woff2);font-weight:700}
+@font-face{font-family:P;src:url(pre/package/dist/web/static/woff2/Pretendard-SemiBold.woff2);font-weight:600}
+@font-face{font-family:P;src:url(pre/package/dist/web/static/woff2/Pretendard-Medium.woff2);font-weight:500}
+:root{--lime:#d4ff00;--ink:#1c1a17;--paper:#efeae2;--mute:#8c8376}
+html,body{margin:0;background:#fff;font-family:P}
+.page{width:1110px;padding:40px 0 30px}
+.head{padding:0 40px 26px}
+.head b{font-size:40px;font-weight:900;color:#111}
+.head p{margin:8px 0 0;font-size:24px;font-weight:500;color:#555;line-height:1.45}
+.grid{display:flex;gap:3px}
+.tile{width:368px;height:491px;overflow:hidden;position:relative}
+.cover{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;
+  transform:scale(.3407) translateY(-240px);overflow:hidden;background:var(--paper);color:var(--ink)}
+.bg{position:absolute;background-size:cover;background-position:center}
+.chip{display:inline-block;background:#000;color:#fff;font:700 40px P;padding:8px 22px;letter-spacing:-.5px}
+.chip.l{color:var(--lime)}
+
+/* A. 에디토리얼 페이퍼 */
+.a .top{position:absolute;top:290px;left:110px;right:110px;display:flex;justify-content:space-between;font:600 30px P;letter-spacing:4px;color:var(--mute);
+  border-bottom:2px solid #1c1a1733;padding-bottom:22px}
+.a .en{position:absolute;top:360px;left:110px;font:italic 400 96px 'DM Serif Display';color:var(--ink);letter-spacing:-1px}
+.a .ko{position:absolute;top:490px;left:110px;right:110px;font:900 96px/1.18 P;letter-spacing:-3px}
+.a .ko em{font-style:normal;background:linear-gradient(transparent 62%,var(--lime) 62%)}
+.a .ph{left:110px;right:110px;top:770px;height:820px;border-radius:6px}
+.a .stk{position:absolute;top:720px;right:80px;width:190px;height:190px;border-radius:50%;background:var(--lime);display:flex;align-items:center;justify-content:center;
+  text-align:center;font:800 36px/1.2 P;transform:rotate(12deg);box-shadow:0 10px 30px #0002}
+
+/* B. 프로스티드 카드 */
+.b .blur{inset:-80px;filter:blur(34px) saturate(.8) brightness(.75)}
+.b .card{position:absolute;top:290px;left:120px;right:120px;height:1330px;border-radius:44px;background:#fffffff0;box-shadow:0 30px 80px #0005;overflow:hidden}
+.b .card .ph{left:30px;right:30px;top:30px;height:860px;border-radius:26px}
+.b .card .chip{position:absolute;top:840px;left:60px;border-radius:0}
+.b .t{position:absolute;top:930px;left:60px;right:60px;font:900 88px/1.2 P;letter-spacing:-3px}
+.b .t em{font-style:normal;color:#000;background:var(--lime);padding:0 8px}
+.b .meta{position:absolute;bottom:44px;left:60px;right:60px;display:flex;justify-content:space-between;font:600 28px P;letter-spacing:3px;color:var(--mute)}
+
+/* C. 아치 프레임 */
+.c .en{position:absolute;top:300px;left:0;right:0;text-align:center;font:400 34px 'DM Serif Display';letter-spacing:8px;color:var(--mute)}
+.c .ko{position:absolute;top:360px;left:0;right:0;text-align:center;font:700 92px/1.25 'Gowun Batang';letter-spacing:-2px}
+.c .ph{left:200px;right:200px;top:640px;height:960px;border-radius:340px 340px 0 0}
+.c .chip{position:absolute;top:1560px;left:50%;transform:translateX(-50%);white-space:nowrap}
+.c .dot{position:absolute;top:610px;right:180px;width:70px;height:70px;border-radius:50%;background:var(--lime)}
+
+/* D. 풀블리드 매거진 */
+.d .full{inset:0}
+.d .full::after{content:"";position:absolute;inset:0;background:linear-gradient(#0006,#0000 22%,#0000 38%,#000d 68%)}
+.d .logo{position:absolute;top:290px;left:110px;font:italic 400 64px 'DM Serif Display';color:#fff}
+.d .vol{position:absolute;top:310px;right:110px;font:600 30px P;letter-spacing:4px;color:#fffc}
+.d .chips{position:absolute;top:1100px;left:110px;display:flex;gap:14px}
+.d .t{position:absolute;top:1190px;left:110px;right:110px;font:900 104px/1.15 P;letter-spacing:-3px;color:#fff}
+.d .t em{font-style:normal;color:var(--lime)}
+.d .line{position:absolute;top:1450px;left:110px;width:120px;height:6px;background:var(--lime)}
+.d .sub{position:absolute;top:1490px;left:110px;font:500 38px P;color:#fffd}
+</style>
+<div class=page id=root></div>
+<script>
+const c=new URLSearchParams(location.search).get('c')||'a';
+const items=[
+ {img:'f14.jpg',en:'Self Interior',en2:'SELF INTERIOR',no:'No.01',chip:'반셀프',chip2:'저장 필수',ko:'인테리어<br><em>공정 순서</em>',koB:'인테리어 공정 순서<br><em>이렇게만</em>',koC:'인테리어<br>공정 순서',dT:'공정 순서<br><em>이렇게만</em> 해보세요',sub:'반셀프 2천만원 아낀 순서',stk:'저장<br>필수'},
+ {img:'f1.jpg',en:'Where to buy',en2:'WHERE TO BUY',no:'No.02',chip:'방산시장',chip2:'구매처',ko:'르그랑<br><em>숨은 판매처</em>',koB:'방산시장 골목 안<br><em>르그랑 판매처</em>',koC:'르그랑<br>숨은 판매처',dT:'르그랑<br><em>숨은 판매처</em>',sub:'방산시장 골목 안쪽',stk:'방산<br>시장'},
+ {img:'f12.jpg',en:'Living item',en2:'LIVING ITEM',no:'No.03',chip:'리빙템',chip2:'내돈내산',ko:'셀인하고<br><em>진짜 산 것</em>',koB:'셀인하고<br><em>진짜 산 리빙템</em>',koC:'셀인하고<br>진짜 산 리빙템',dT:'셀인하고<br><em>진짜 산</em> 리빙템',sub:'써보고 고른 것만',stk:'내돈<br>내산'},
+];
+const meta={
+ a:['시안 A · 에디토리얼 페이퍼','베이지 종이 + 영문 세리프 + 굵은 한글 제목에 형광 밑줄, 동그란 연두 스티커. 잡지 한 페이지 같은 느낌이에요.'],
+ b:['시안 B · 프로스티드 카드','흐린 배경(시안 2) 위에 흰 카드(시안 4). 사진은 선명하게, 제목은 카드 안에서 잘 읽혀요. 정보와 감성의 중간.'],
+ c:['시안 C · 아치 프레임','아치 모양 사진 + 명조 제목 + 검정 칩. 리빙·홈 계정에서 많이 쓰는 감성 쪽에 가장 가까워요.'],
+ d:['시안 D · 풀블리드 매거진','사진 꽉 채우고 아래 어둡게 + 흰 제목에 연두 포인트, 좌상단 세리프 로고. 시안 2의 정보성을 가장 많이 남긴 안이에요.'],
+}[c];
+let h=`<div class=head><b>${meta[0]}</b><p>${meta[1]}</p></div><div class="grid ${c}">`;
+for(const d of items){
+ let x='';
+ if(c=='a') x=`<div class=top><span>BBIBBI HOME</span><span>${d.no}</span></div><div class=en>${d.en}</div><div class=ko>${d.ko}</div>
+   <div class="bg ph" style="background-image:url(${d.img})"></div><div class=stk>${d.stk}</div>`;
+ if(c=='b') x=`<div class="bg blur" style="background-image:url(${d.img})"></div><div class=card><div class="bg ph" style="background-image:url(${d.img})"></div>
+   <span class="chip l">${d.chip}</span><div class=t>${d.koB}</div><div class=meta><span>${d.en2}</span><span>BBIBBI_AROUND</span></div></div>`;
+ if(c=='c') x=`<div class=en>${d.en2}</div><div class=ko>${d.koC}</div><div class="bg ph" style="background-image:url(${d.img})"></div><div class=dot></div><span class=chip>${d.chip}</span>`;
+ if(c=='d') x=`<div class="bg full" style="background-image:url(${d.img})"></div><div class=logo>bbibbi</div><div class=vol>${d.no}</div>
+   <div class=chips><span class="chip l">${d.chip}</span><span class=chip>${d.chip2}</span></div><div class=t>${d.dT}</div><div class=line></div><div class=sub>${d.sub}</div>`;
+ h+=`<div class=tile><div class=cover>${x}</div></div>`;
+}
+document.getElementById('root').innerHTML=h+'</div>';
+</script>
