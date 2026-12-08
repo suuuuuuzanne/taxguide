@@ -27,6 +27,9 @@ h1{margin:0;font:900 40px P}
 /* V1 페이퍼 */
 .v1{background:var(--paper);color:var(--ink)}
 .v1 svg{stroke:var(--ink)}
+/* 확정: 베이지, 아이콘만 (점·영문 없음) */
+.final .dot,.final .en{display:none}
+.final svg{left:300px;top:300px;width:480px;height:480px}
 /* V2 블랙 + 연두 */
 .v2{background:#141414;color:var(--lime)}
 .v2 svg{stroke:var(--lime)}
@@ -48,9 +51,14 @@ const I={
  qa:'<path d="M80 110a40 40 0 0 1 40-40h260a40 40 0 0 1 40 40v200a40 40 0 0 1-40 40H220l-90 80v-80h-10a40 40 0 0 1-40-40z"/><path d="M210 170a40 40 0 1 1 55 37c-12 5-15 14-15 26M250 290h0"/>',
 };
 const items=[['order','Process','셀인 순서'],['pin','Euljiro','을지로·방산'],['tag','Price','자재·가격'],['lamp','Living','리빙템'],['qa','Q&A','Q&A']];
-const art=(v,[ic,en])=>`<div class="art ${v}"><div class=dot></div><svg viewBox="0 0 500 500">${I[ic]}</svg><div class=en>${en}</div></div>`;
+const art=(v,[ic,en])=>`<div class="art ${v==='final'?'v1 final':v}"><div class=dot></div><svg viewBox="0 0 500 500">${I[ic]}</svg><div class=en>${en}</div></div>`;
 const q=new URLSearchParams(location.search);
-if(q.get('full')){const [v,i]=q.get('full').split('-');document.getElementById('root').innerHTML=`<div class="full ${v}">${art(v,items[+i])}</div>`;}
+if(q.get('full')){const [v,i]=q.get('full').split('-');document.getElementById('root').innerHTML=`<div class="full ${v==='final'?'v1':v}">${art(v,items[+i])}</div>`;}
+else if(q.has('final')){
+ let h=`<div class=page><h1>하이라이트 커버 (확정)</h1><p class=desc>베이지 · 아이콘만. 아래 한글은 인스타가 표시하는 하이라이트 이름이에요.</p><div class=row>`;
+ for(const it of items)h+=`<div class=hl><div class=ring><div class="in v1">${art('final',it)}</div></div><div class=lab>${it[2]}</div></div>`;
+ document.getElementById('root').innerHTML=h+'</div></div>';
+}
 else{
  const vs=[['v1','V1 · 페이퍼 (커버 시안 A·B·C와 같은 베이지)'],['v2','V2 · 블랙 + 연두 (가장 또렷, 커버 D와 어울림)'],['v3','V3 · 연두 바탕 (프로필에서 제일 눈에 띔)']];
  let h=`<div class=page><h1>하이라이트 커버 시안</h1><p class=desc>5개 카테고리 · 선 아이콘 + 영문 세리프 한 단어. 아래 한글은 인스타가 표시하는 하이라이트 이름이에요.</p>`;
