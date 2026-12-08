@@ -32,7 +32,22 @@ def main():
     for k, (a, b_, *_r) in enumerate(st):
         chain.append(f"[{last}][{k+1}:v]overlay=0:0:enable='between(t,{a:.3f},{b_ - 0.001:.3f})'[o{k}]"); last = f"o{k}"
     out = os.path.join(B, "bangsan_user_sub.mp4")
-    cmd += ["-filter_complex", ";".join(chain) + f";[{last}]format=yuv420p[v]", "-map", "[v]", "-map", "0:a?",
+    V = S.get("voice")
+    if V:  # place each narration line at its own time, original video sound kept quietly underneath
+        cmd += ["-i", os.path.join(HERE, V["file"])]
+        vi = len(names) + 1
+        p0, p1 = V.get("pad", [0, 0])
+        parts = []
+        for j, (a, b_, at) in enumerate(V["lines"]):
+            ms = int(round((at - p0) * 1000))
+            chain.append(f"[{vi}:a]atrim={a - p0:.3f}:{b_ + p1:.3f},asetpts=PTS-STARTPTS,adelay={ms}|{ms}[l{j}]")
+            parts.append(f"[l{j}]")
+        chain.append(f"[0:a]volume={V.get('ambient_volume', 0.35)},apad=whole_dur={T:.3f}[amb]")
+        chain.append("[amb]" + "".join(parts) + f"amix=inputs={len(parts) + 1}:normalize=0:duration=longest,atrim=0:{T:.3f},asetpts=PTS-STARTPTS[aout]")
+        amap = "[aout]"
+    else:
+        amap = "0:a?"
+    cmd += ["-filter_complex", ";".join(chain) + f";[{last}]format=yuv420p[v]", "-map", "[v]", "-map", amap,
             "-t", f"{T:.3f}", "-c:v", "libx264", "-crf", "18", "-preset", "medium", *TAGS, "-c:a", "aac", "-b:a", "160k",
             "-movflags", "+faststart", out]
     run(cmd)
