@@ -132,7 +132,7 @@ python3 -I build_v2.py          # 자막까지 넣은 최종본 → build/bangsa
 ## 7. 다음 할 일
 
 - [ ] 새 버전 확인(Paperlogy 자막, 음성만, 끊김 수정) → 사용자가 BGM·제목 텍스트 직접 추가
-- [ ] 영상 최종 확정되면 블로그/노션 세션(session_01WRngj33nggdET5GhU55Eh8)에 send_message로 알리기: 최종 영상 경로·브랜치·커밋, caption.md 경로, 자막 전문, 빈 값(가격 ○○ 등)
+- [ ] 영상 최종 확정되면 조율 세션(session_01WRngj33nggdET5GhU55Eh8)에 send_message로 알리기 — 블로그 세션 session_01WRngj2Vt3ernsywKFUBYXg(`blog/bangsan-legrand.md`), 노션 세션 session_01WRngj4GcPFQdNNTMyoVMXo(`reels/bangsan/notion_draft.md`): 최종 영상 경로·브랜치·커밋, caption.md 경로, 자막 전문, 빈 값(가격 ○○ 등)
 - [ ] 음성 버전 확인: 15.5–17.8s 무음 2.2초(문 장면), '주문해주십니다' 말투, 마지막 문장이 영상 끝(24.9s)에 딱 붙음
 - [ ] 릴스 커버: 시안 A~G(2차 A~D, 3차 E~G) 중 선택 + 원본 사진 받기 → 1080×1920 템플릿 (**커버 전용 세션**으로 분리, `profile/README.md` 참고)
 - [ ] 프로필: 소개글 구분선 안 1/안 2 선택 + "○천만원" 실제 금액 받기
