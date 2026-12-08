@@ -1,0 +1,77 @@
+<!doctype html><meta charset=utf-8>
+<style>
+@font-face{font-family:P;src:url(pre/package/dist/web/static/woff2/Pretendard-ExtraLight.woff2);font-weight:200}
+@font-face{font-family:P;src:url(pre/package/dist/web/static/woff2/Pretendard-Light.woff2);font-weight:300}
+@font-face{font-family:P;src:url(pre/package/dist/web/static/woff2/Pretendard-Regular.woff2);font-weight:400}
+@font-face{font-family:P;src:url(pre/package/dist/web/static/woff2/Pretendard-Medium.woff2);font-weight:500}
+@font-face{font-family:P;src:url(pre/package/dist/web/static/woff2/Pretendard-SemiBold.woff2);font-weight:600}
+@font-face{font-family:P;src:url(pre/package/dist/web/static/woff2/Pretendard-Black.woff2);font-weight:900}
+:root{--blog:#f8f8fa;--ink:#141414}
+html,body{margin:0;background:#fff;font-family:P}
+.page{width:1110px;padding:40px 0 30px}
+.head{padding:0 40px 26px}
+.head b{font-size:40px;font-weight:900;color:#111}
+.head p{margin:8px 0 0;font-size:24px;font-weight:500;color:#555;line-height:1.45}
+.grid{display:flex;gap:3px}
+/* 그리드 미리보기: 9:16 커버의 가운데 3:4(위아래 240px 잘림) */
+.tile{width:368px;height:491px;overflow:hidden;position:relative}
+.cover{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;
+  transform:scale(.3407) translateY(-240px);overflow:hidden;color:var(--ink)}
+body.full .page{width:1080px;padding:0}.body.full .head{display:none}
+body.full .head{display:none} body.full .grid{display:block}
+body.full .tile{width:1080px;height:1920px} body.full .cover{transform:none}
+.ph{position:absolute;background-size:cover;background-position:center}
+
+/* E. 매거진 피드 (사진 꽉 + 흰 글씨) */
+.e .ph{inset:0}
+.e .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 48%,#0007 78%,#0009)}
+.e .lab{position:absolute;top:1268px;left:72px;font:600 28px P;letter-spacing:3px;color:#fffd}
+.e .t{position:absolute;top:1320px;left:72px;right:72px;font:600 84px/1.3 P;letter-spacing:-2.5px;color:#fff;text-shadow:0 2px 14px #0004}
+.e .tag{position:absolute;top:1560px;left:72px;font:500 30px P;color:#fffc;word-spacing:14px}
+
+/* F. 블로그 포스트 (왼쪽 정렬) */
+.f{background:var(--blog)}
+.f .t{position:absolute;top:400px;left:130px;right:100px;font:300 74px/1.2 P;letter-spacing:-2px;white-space:nowrap}
+.f .by{position:absolute;top:540px;left:130px;right:130px;height:90px;display:flex;align-items:center;gap:26px}
+.f .av{width:78px;height:78px;border-radius:50%;background:#e6e6e8 center/cover}
+.f .nm{font:400 34px/1.35 P;color:#333}.f .nm small{display:block;font:300 30px P;color:#b3b3b8}
+.f .btn{margin-left:auto;border:3px solid #dcdce0;padding:14px 26px;font:400 32px P;color:#333}
+.f .hr{position:absolute;top:700px;left:120px;right:120px;height:2px;background:#e2e2e6}
+.f .ph{top:780px;left:230px;right:230px;height:820px}
+
+/* G. 블로그 포스트 (가운데 정렬) */
+.g{background:var(--blog);text-align:center}
+.g .yr{position:absolute;top:300px;left:0;right:0;font:400 36px P;color:#222}
+.g .t{position:absolute;top:360px;left:0;right:0;font:200 100px/1.2 P;letter-spacing:-2px;white-space:nowrap}
+.g .av{position:absolute;top:530px;left:485px;width:110px;height:110px;border-radius:50%;background:#e6e6e8 center/cover}
+.g .nm{position:absolute;top:660px;left:0;right:0;font:400 34px P;color:#222}
+.g .tm{position:absolute;top:712px;left:0;right:0;font:300 30px P;color:#8a8a90}
+.g .hr{position:absolute;top:790px;left:40px;right:40px;height:2px;background:#d9d9de}
+.g .p1{top:860px;left:0;width:536px;height:740px}
+.g .p2{top:860px;right:0;width:536px;height:740px}
+</style>
+<body>
+<div class=page id=pg></div>
+<script>
+const q=new URLSearchParams(location.search), c=q.get('c')||'e', full=q.get('full');
+const S='u_store.jpg',K='u_kitchen.jpg',H='u_chart.jpg',AV='u_avatar.jpg';
+const ph=(u,cl='')=>`<div class="ph ${cl}" style="background-image:url(${u})"></div>`;
+const D={
+ e:{h:'시안 E · 매거진 피드',p:'사진을 꽉 채우고 아래에 흰 글씨 두 줄 + 작은 해시태그. 박스·형광 없이 사진이 주인공이에요.',
+  items:[
+   {u:S,lab:'SHOWROOM',t:'인테리어 준비,<br>여기부터 가보세요',tag:'#셀프인테리어 #쇼룸투어 #자재고르기'},
+   {u:K,lab:'KITCHEN',t:'주방 상판 고민이면<br>실물부터 만져보기',tag:'#주방인테리어 #상판 #반셀프'},
+   {u:H,lab:'DOOR',t:'도어 색은<br>화면 말고 실물로',tag:'#엠보스도어 #도어색상 #셀인'}],
+  r:o=>`${ph(o.u)}<div class=lab>${o.lab}</div><div class=t>${o.t}</div><div class=tag>${o.tag}</div>`},
+ f:{h:'시안 F · 블로그 포스트 (왼쪽)',p:'블로그 글 첫 화면처럼 얇은 제목 + 프로필 줄 + 사진 한 장. 담백하고 정보 글 느낌이에요.',
+  items:[{u:S,t:'인테리어 준비 필수코스',d:'2026.09.04'},{u:K,t:'주방 쇼룸 다녀온 기록',d:'2026.09.22'},{u:H,t:'엠보스 도어 색 고르기',d:'2026.09.22'}],
+  r:o=>`<div class=t>${o.t}</div><div class=by><div class=av style="background-image:url(${AV})"></div><div class=nm>bbibbi_around<small>${o.d}&nbsp;&nbsp;00:00</small></div><div class=btn>서로이웃</div></div><div class=hr></div>${ph(o.u)}`},
+ g:{h:'시안 G · 블로그 포스트 (가운데)',p:'연도 + 아주 얇은 큰 제목 + 동그란 프로필, 사진 두 장 나란히. 시리즈 번호 붙이기 좋아요.',
+  items:[{a:S,b:K,t:'인테리어 필수코스 1'},{a:K,b:H,t:'인테리어 필수코스 2'},{a:H,b:S,t:'도어 색 고르는 법'}],
+  r:o=>`<div class=yr>2026</div><div class=t>${o.t}</div><div class=av style="background-image:url(${AV})"></div><div class=nm>bbibbi_around</div><div class=tm>방금 전 • 서로 이웃</div><div class=hr></div>${ph(o.a,'p1')}${ph(o.b,'p2')}`}
+};
+const d=D[c]; let items=d.items;
+if(full!==null){document.body.classList.add('full');items=[items[+full||0]];}
+document.getElementById('pg').innerHTML=`<div class=head><b>${d.h}</b><p>${d.p}</p></div><div class=grid>`+
+ items.map(o=>`<div class=tile><div class="cover ${c}">${d.r(o)}</div></div>`).join('')+'</div>';
+</script>

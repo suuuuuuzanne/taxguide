@@ -1,4 +1,4 @@
-"""Subtitles on top of the user's own edit (their Live Photo cut, their order, their sound).
+"""Subtitles on top of the user's own edit (their Live Photo cut, their order); subtitle + voice only.
 
 Run from reels/bangsan:  python3 -I build_user.py     (script_user.json)
 Output: build/bangsan_user_sub.mp4 + subtitles_user.md. The video itself is not re-cut or colour-changed.
@@ -13,6 +13,23 @@ B, run, TAGS = v2.B, v2.run, v2.b1.TAGS
 S = json.load(open(os.path.join(HERE, "script_user.json"), encoding="utf-8"))
 
 
+def cap_html(cap, hook):
+    """Subtitle only (no keyword title, no watermark — the user adds those). Paperlogy font."""
+    W, H = v2.W, v2.H
+    body = f"<div class='cap{' hook' if hook else ''}'>{v2.html.escape(cap)}</div>" if cap else ""
+    return f"""<!doctype html><meta charset=utf-8><style>
+@font-face{{font-family:P7;src:url('../../fonts/Paperlogy-7Bold.woff2')}}
+@font-face{{font-family:P8;src:url('../../fonts/Paperlogy-8ExtraBold.woff2')}}
+html,body{{margin:0;background:transparent}}
+.card{{position:relative;width:{W}px;height:{H}px;overflow:hidden}}
+.cap{{position:absolute;top:535px;left:90px;width:900px;text-align:center;font-family:P7;font-size:52px;color:#fff;white-space:nowrap;
+  -webkit-text-stroke:4px rgba(0,0,0,.6);paint-order:stroke fill;text-shadow:0 0 6px rgba(0,0,0,.6),0 1px 2px rgba(0,0,0,.8)}}
+.cap.hook{{font-family:P8;font-size:68px;top:515px;-webkit-text-stroke:5px #4a4a4a}}
+</style><div class=card>{body}</div><script>document.fonts.ready.then(()=>{{
+for(const d of document.querySelectorAll('.cap')){{let f=parseFloat(getComputedStyle(d).fontSize);
+  while(d.scrollWidth>900&&f>34){{f-=2;d.style.fontSize=f+'px'}}}}document.body.dataset.ready=1}})</script>"""
+
+
 def main():
     T = float(S["secs"])
     scene = {"secs": T, "caps": S["caps"], "keys": S["keys"]}
@@ -21,7 +38,7 @@ def main():
     for k, (a, b_, key, cap, _) in enumerate(st):
         name = f"u_{k:02d}"
         hook = a < S.get("hook_until", 0)
-        open(os.path.join(B, name + ".html"), "w", encoding="utf-8").write(v2.state_html(key, cap, hook))
+        open(os.path.join(B, name + ".html"), "w", encoding="utf-8").write(cap_html(cap, hook))
         names.append(name)
     js = os.path.join(B, "shot.js"); open(js, "w").write(v2.b1.SHOT_JS)
     subprocess.run(["node", js] + names, check=True)
@@ -42,8 +59,9 @@ def main():
             ms = int(round((at - p0) * 1000))
             chain.append(f"[{vi}:a]atrim={a - p0:.3f}:{b_ + p1:.3f},asetpts=PTS-STARTPTS,adelay={ms}|{ms}[l{j}]")
             parts.append(f"[l{j}]")
-        chain.append(f"[0:a]volume={V.get('ambient_volume', 0.35)},apad=whole_dur={T:.3f}[amb]")
-        chain.append("[amb]" + "".join(parts) + f"amix=inputs={len(parts) + 1}:normalize=0:duration=longest,atrim=0:{T:.3f},asetpts=PTS-STARTPTS[aout]")
+        # original video sound is dropped entirely (the user lays BGM in later) — voice only, padded to full length
+        chain.append(f"anullsrc=r=48000:cl=stereo,atrim=0:{T:.3f}[sil]")
+        chain.append("[sil]" + "".join(parts) + f"amix=inputs={len(parts) + 1}:normalize=0:duration=longest,atrim=0:{T:.3f},asetpts=PTS-STARTPTS[aout]")
         amap = "[aout]"
     else:
         amap = "0:a?"
