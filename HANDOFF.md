@@ -22,7 +22,7 @@
 | 방산시장 네이버 블로그 글 | 🔄 뼈대 완료(제목 후보·소제목·사진 위치·태그·○○ 목록) → 최종 자막·캡션 받으면 완성 | `blog/bangsan-legrand.md` (블로그 세션) |
 | 방산시장 노션 페이지 (블로그 대체 공유용) | 🔄 구성 초안 완료 → 최종 자막·캡션 받으면 노션 비공개 초안 생성 (노션 전용 세션) | `reels/bangsan/notion_draft.md` |
 | 인스타 스킬 연결 | Social Media Skills ✅ / Posty ⏸ OAuth 필요 | 아래 5번 |
-| 프로필 세팅 (소개글·릴스 커버·하이라이트) | 🔄 하이라이트 ✅ 확정(베이지·아이콘만) / 소개글 안1·2 선택 대기 (프로필 세션) / 릴스 커버 3차 시안(E~G) 추가 → A~G 중 선택 대기 (**커버 전용 세션**) | `profile/` (README에 결정 내용) |
+| 프로필 세팅 (소개글·릴스 커버·하이라이트) | 🔄 하이라이트 ✅ 확정(베이지·아이콘만) / 소개글 안1·2 선택 대기 (프로필 세션) / 릴스 커버 home.and.peace 스타일 템플릿 ①제목형·②시리즈형 완료 → 사용자 확인·집 사진 대기 (**커버 전용 세션**) | `profile/` (README에 결정 내용) |
 
 ## 2. 작업 방식 (정해진 규칙)
 
@@ -69,7 +69,7 @@
 | `build.py` | 공용 함수 + 나레이션 버전 빌드 (`script.json`) | ✅ |
 | `narration.md` | 녹음용 대본 (나레이션 버전, 현재 안 씀) | ✅ |
 | `script_silent.json` | 예전 큰 제목 버전 (안 씀) | ✅ |
-| `media/user_edit_fixed.mov` | **현재 기준 영상.** 사용자 원본 자체에 같은 프레임 반복(렉처럼 보임)이 50곳 있었음 → ① 컷 중간 반복 프레임은 빼고 `minterpolate`(mci)로 움직임 보간해 원속도 유지 → `user_edit_smooth.mov` ② 컷 직전 라이브 끝 멈춤 12프레임(6.2, 7.1–7.2, 8.8–9.0, 11.0, 12.2, 21.2s)은 삭제(-0.4초) ③ 끝에 마지막 프레임 0.2초 유지. (12-09부터 음성은 컷과 무관하게 통째로 재생) 검증: 반복 프레임 0개 (scratchpad fdiff.py: 108×192 흑백 평균차 <0.3) | ❌ |
+| `media/user_edit_fixed.mov` | **현재 기준 영상.** 사용자 원본 자체에 같은 프레임 반복(렉처럼 보임)이 50곳 있었음 → ① 컷 중간 반복 프레임은 빼고 `minterpolate`(mci)로 움직임 보간해 원속도 유지 → `user_edit_smooth.mov` ② 컷 직전 라이브 끝 멈춤 12프레임(6.2, 7.1–7.2, 8.8–9.0, 11.0, 12.2, 21.2s)은 삭제(-0.4초) ③ 끝에 마지막 프레임 0.2초 유지. (음성 배치 규칙은 script_user.json `voice.note`) 검증: 반복 프레임 0개 (scratchpad fdiff.py: 108×192 흑백 평균차 <0.3) | ❌ |
 | `media/user_edit_cfr.mov` | 사용자 편집본 2파트를 **재인코딩으로 30fps 고정** 이어붙인 것. `-c copy`로 이은 `user_edit.mov`는 이음매(10.2s) 타임스탬프가 깨져 끊겨 보였음 → 쓰지 말 것. 만드는 법: `ffmpeg -i 파트1 -i 파트2 -filter_complex "[0:v]fps=30,setpts=PTS-STARTPTS[a];[1:v]fps=30,setpts=PTS-STARTPTS[b];[a][b]concat=n=2:v=1:a=0,format=yuvj420p[v]" -map "[v]" -c:v libx264 -crf 10 -color_range pc -colorspace bt709 media/user_edit_cfr.mov` | ❌ |
 | `media/` | 원본 사진(p*.jpg)·라이브(v*.mov). 구글 드라이브 '릴스용/에스피전기' 폴더가 원본 보관처. v0523s.mov = v0523(삼원전기 앞)을 간판만 남게 잘라 행인 얼굴 제외, 라이브포토 5개(v0171, v0173, v0655, v0659, v0667.mov) | ❌ 용량·개인정보로 제외 |
 | `build/` | 중간 파일, 결과 `build/bangsan_v2.mp4` | ❌ |
@@ -141,7 +141,7 @@ python3 -I build_v2.py          # 자막까지 넣은 최종본 → build/bangsa
 - [ ] 새 버전 확인(Paperlogy 자막, 음성만, 끊김 수정) → 사용자가 BGM·제목 텍스트 직접 추가
 - [ ] 영상 최종 확정되면 조율 세션(session_01WRngj33nggdET5GhU55Eh8)에 send_message로 알리기 — 블로그 세션 session_01WRngj2Vt3ernsywKFUBYXg(`blog/bangsan-legrand.md`), 노션 세션 session_01WRngj4GcPFQdNNTMyoVMXo(`reels/bangsan/notion_draft.md`): 최종 영상 경로·브랜치·커밋, caption.md 경로, 자막 전문, 빈 값(가격 ○○ 등)
 - [ ] 음성 버전 확인: 15.5–17.8s 무음 2.2초(문 장면), '주문해주십니다' 말투, 마지막 문장이 영상 끝(24.9s)에 딱 붙음
-- [ ] 릴스 커버: 시안 A~G(2차 A~D, 3차 E~G) 중 선택 + 원본 사진 받기 → 1080×1920 템플릿 (**커버 전용 세션**으로 분리, `profile/README.md` 참고)
+- [ ] 릴스 커버: 템플릿 ①·② 사용자 확인 + 밝은 집 사진 받기 → 고정 3개 커버 제작 (`node profile/src/cover.js`, **커버 전용 세션**)
 - [ ] 프로필: 12-09 소개글 안 확인, 하이라이트 선택 (베이지 확정판 / H1~H3 / 집 사진 커버 — 사진 받으면)
 - [ ] 사용자 편집본 위 자막(subtitles_user.md) 확인 → 수정 반영
 - [ ] 사용자 편집본 3.25–3.75s 삼원전기 컷에 행인 얼굴 노출 — 블러 여부 확인
@@ -167,6 +167,7 @@ python3 -I build_v2.py          # 자막까지 넣은 최종본 → build/bangsa
 
 ## 8. 진행 기록 (최신이 위)
 - **12-09** (프로필 세션) 하이라이트 추가 시안 H1 멀티 뉴트럴 / H2 화이트 / H3 차콜 (아이콘만, 얇은 선) → `profile/highlight/h*_*.png`
+- **12-09** (커버 세션) home.and.peace 스타일로 방향 변경 → 릴스 커버 템플릿 ①제목형(위 1/3 가운데)·②시리즈형(Ep.01+부제) 제작 (`profile/src/cover_tpl.html`, `cover.js`, 샘플 `preview/v4_*`)
 - **12-09** (프로필 세션) 레퍼런스를 home.and.peace로 변경: 이름·소개글 새 안, 하이라이트를 집 사진 커버 3개로 제안, 레퍼런스 스크린샷 `profile/reference/` 저장 → 커버 세션에 새 방향 전달
 - **12-09** 캡션: "주문해주십니다"(자막)가 정확하다고 사용자 확인 → 캡션 수정
 - **12-08** (블로그 세션) 네이버 블로그 글 뼈대 작성: 제목 후보 3, 소제목 7, 사진·영상 위치(script_v2.json 기준), 태그 후보, 미확정 ○○ 11개 → `blog/bangsan-legrand.md`

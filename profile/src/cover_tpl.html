@@ -1,0 +1,37 @@
+<!doctype html><meta charset=utf-8>
+<!-- 릴스 커버 템플릿 (1080×1920). 바꿀 것: photo, t(제목), ep, s(부제)
+     ① 제목형: cover_tpl.html?l=1&photo=내사진.jpg&t=첫줄/둘째줄/셋째줄
+     ② 시리즈형: cover_tpl.html?l=2&photo=내사진.jpg&ep=01&s=부제1/부제2
+     옵션: pos=사진 위치(예: 50%25 30%25), y=제목 세로 위치 px, guide=1 (그리드 3:4 잘림선 표시)
+     렌더: node src/cover.js (아래 사용법 참고) -->
+<style>
+@font-face{font-family:P;src:url(pre/package/dist/web/static/woff2/Pretendard-ExtraBold.woff2);font-weight:800}
+@font-face{font-family:P;src:url(pre/package/dist/web/static/woff2/Pretendard-Black.woff2);font-weight:900}
+html,body{margin:0;background:#000}
+.cv{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:P;color:#fff}
+.ph{position:absolute;inset:0;background-size:cover;background-position:center}
+.tx{position:absolute;text-shadow:0 2px 6px #0003,0 4px 24px #0002;letter-spacing:-2px}
+/* ① 제목형: 위 1/3 가운데, 2~3줄, 행간 좁게 */
+.l1 .tx{left:0;right:0;text-align:center;font-weight:900;font-size:92px;line-height:1.04}
+/* ② 시리즈형: 좌하단 Ep + 부제 2줄 */
+.l2 .tx{left:92px;right:92px}
+.l2 .ep{font-weight:800;font-size:128px;line-height:1;letter-spacing:-3px}
+.l2 .sub{margin-top:22px;font-weight:900;font-size:72px;line-height:1.08;letter-spacing:-2px}
+/* 그리드 3:4 잘림선 */
+.g{position:absolute;left:0;right:0;height:240px;background:#f006;display:none}
+.guide .g{display:block}
+</style>
+<body>
+<div class=cv id=cv><div class=ph id=ph></div><div class=tx id=tx></div><div class=g style="top:0"></div><div class=g style="bottom:0"></div></div>
+<script>
+const q=new URLSearchParams(location.search), l=q.get('l')||'1';
+const cv=document.getElementById('cv'), ph=document.getElementById('ph'), tx=document.getElementById('tx');
+cv.classList.add('l'+l); if(q.get('guide')) cv.classList.add('guide');
+ph.style.backgroundImage=`url("${q.get('photo')||'u_kitchen.jpg'}")`;
+if(q.get('pos')) ph.style.backgroundPosition=q.get('pos');
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const lines=s=>(s||'').split('/').map(esc).join('<br>');
+if(l==='1'){tx.innerHTML=lines(q.get('t')||'제목 첫줄/둘째줄/셋째줄');tx.style.top=(q.get('y')||430)+'px';}
+else{tx.innerHTML=`<div class=ep>Ep.${esc(q.get('ep')||'01')}</div><div class=sub>${lines(q.get('s')||'부제 첫줄/부제 둘째줄')}</div>`;
+  tx.style.bottom=(q.get('y')?1920-q.get('y'):400)+'px';}
+</script>
