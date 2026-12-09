@@ -53,6 +53,10 @@ def main():
     if V:  # place each narration line at its own time, original video sound kept quietly underneath
         cmd += ["-i", os.path.join(HERE, V["file"])]
         vi = len(names) + 1
+        if V.get("continuous"):  # whole recording as-is, no per-line cutting
+            ms = int(round(V.get("offset", 0) * 1000))
+            chain.append(f"[{vi}:a]adelay={ms}|{ms},apad=whole_dur={T:.3f},atrim=0:{T:.3f},asetpts=PTS-STARTPTS[aout]")
+            V = dict(V, lines=[])
         p0, p1 = V.get("pad", [0, 0])
         parts = []
         for j, (a, b_, at) in enumerate(V["lines"]):
@@ -60,8 +64,9 @@ def main():
             chain.append(f"[{vi}:a]atrim={a - p0:.3f}:{b_ + p1:.3f},asetpts=PTS-STARTPTS,adelay={ms}|{ms}[l{j}]")
             parts.append(f"[l{j}]")
         # original video sound is dropped entirely (the user lays BGM in later) — voice only, padded to full length
-        chain.append(f"anullsrc=r=48000:cl=stereo,atrim=0:{T:.3f}[sil]")
-        chain.append("[sil]" + "".join(parts) + f"amix=inputs={len(parts) + 1}:normalize=0:duration=longest,atrim=0:{T:.3f},asetpts=PTS-STARTPTS[aout]")
+        if parts:
+            chain.append(f"anullsrc=r=48000:cl=stereo,atrim=0:{T:.3f}[sil]")
+            chain.append("[sil]" + "".join(parts) + f"amix=inputs={len(parts) + 1}:normalize=0:duration=longest,atrim=0:{T:.3f},asetpts=PTS-STARTPTS[aout]")
         amap = "[aout]"
     else:
         amap = "0:a?"
@@ -69,7 +74,7 @@ def main():
             "-t", f"{T:.3f}", "-c:v", "libx264", "-crf", "18", "-preset", "medium", *TAGS, "-c:a", "aac", "-b:a", "160k",
             "-movflags", "+faststart", out]
     run(cmd)
-    md = ["# 자막 체크 — 사용자 편집본 기준", "", f"영상: 사용자가 만든 라이브 편집본 {T:.1f}초 (컷·순서·소리 그대로, 자막만 얹음)", "",
+    md = ["# 자막 체크 — 사용자 편집본 기준", "", f"영상: 사용자가 만든 라이브 편집본 {T:.1f}초 (컷·순서 그대로. 음성은 녹음 파일을 자르지 않고 0초부터 그대로, 자막은 음성 문장 타이밍. 원래 영상 소리 없음)", "",
           "| # | 시간 | 큰 키워드 | 자막 |", "|---|---|---|---|"]
     md += [f"| {i} | {a:.1f}–{b_:.1f}s | {key['text'] if key else ''} | {cap or ''} |" for i, (a, b_, key, cap, _) in enumerate(st, 1)]
     open(os.path.join(HERE, "subtitles_user.md"), "w", encoding="utf-8").write("\n".join(md) + "\n")
