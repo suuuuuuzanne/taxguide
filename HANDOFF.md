@@ -58,7 +58,7 @@
 
 | 파일 | 설명 | git |
 |---|---|---|
-| `build_user.py` + `script_user.json` | **현재 기준.** 사용자가 직접 만든 라이브 편집본(`media/user_edit_cfr.mov`, 24.97초 30fps)에 **자막(Paperlogy 7Bold 52px / 훅 8ExtraBold 68px)과 사용자 음성만** 얹음. 원래 영상 소리·큰 키워드·워터마크 없음 → `build/bangsan_user_sub.mp4`, `subtitles_user.md`. 실행: `cd reels/bangsan && python3 -I build_user.py` | ✅ |
+| `build_user.py` + `script_user.json` | **현재 기준.** 사용자가 직접 만든 라이브 편집본(`media/user_edit_fixed.mov`, 24.7초 30fps — 멈춘 프레임 제거본)에 **자막(Paperlogy 7Bold 52px / 훅 8ExtraBold 68px)과 사용자 음성만** 얹음. 원래 영상 소리·큰 키워드·워터마크 없음 → `build/bangsan_user_sub.mp4`, `subtitles_user.md`. 실행: `cd reels/bangsan && python3 -I build_user.py` | ✅ |
 | `build_v2.py` | 사진·라이브 소재로 직접 편집하는 빌드 (사용자 편집본 이전 방식) | ✅ |
 | `script_v2.json` | 장면·자막·키워드 구성 (이것만 고치면 영상이 바뀜) | ✅ |
 | `subtitles.md` / `.srt` | 빌드할 때 자동 생성되는 자막 타임라인 | ✅ |
@@ -69,6 +69,7 @@
 | `build.py` | 공용 함수 + 나레이션 버전 빌드 (`script.json`) | ✅ |
 | `narration.md` | 녹음용 대본 (나레이션 버전, 현재 안 씀) | ✅ |
 | `script_silent.json` | 예전 큰 제목 버전 (안 씀) | ✅ |
+| `media/user_edit_fixed.mov` | **현재 기준 영상.** 사용자 원본 자체에 같은 프레임 반복(렉처럼 보임)이 50곳 있었음 → ① 컷 중간 반복 프레임은 빼고 `minterpolate`(mci)로 움직임 보간해 원속도 유지 → `user_edit_smooth.mov` ② 컷 직전 라이브 끝 멈춤 12프레임(6.2, 7.1–7.2, 8.8–9.0, 11.0, 12.2, 21.2s)은 삭제(-0.4초) ③ 끝에 마지막 프레임 0.2초 유지. 자막·음성 시간은 삭제분만큼 당겨서 script_user.json에 반영. 검증: 반복 프레임 0개 (scratchpad fdiff.py: 108×192 흑백 평균차 <0.3) | ❌ |
 | `media/user_edit_cfr.mov` | 사용자 편집본 2파트를 **재인코딩으로 30fps 고정** 이어붙인 것. `-c copy`로 이은 `user_edit.mov`는 이음매(10.2s) 타임스탬프가 깨져 끊겨 보였음 → 쓰지 말 것. 만드는 법: `ffmpeg -i 파트1 -i 파트2 -filter_complex "[0:v]fps=30,setpts=PTS-STARTPTS[a];[1:v]fps=30,setpts=PTS-STARTPTS[b];[a][b]concat=n=2:v=1:a=0,format=yuvj420p[v]" -map "[v]" -c:v libx264 -crf 10 -color_range pc -colorspace bt709 media/user_edit_cfr.mov` | ❌ |
 | `media/` | 원본 사진(p*.jpg)·라이브(v*.mov). 구글 드라이브 '릴스용/에스피전기' 폴더가 원본 보관처. v0523s.mov = v0523(삼원전기 앞)을 간판만 남게 잘라 행인 얼굴 제외, 라이브포토 5개(v0171, v0173, v0655, v0659, v0667.mov) | ❌ 용량·개인정보로 제외 |
 | `build/` | 중간 파일, 결과 `build/bangsan_v2.mp4` | ❌ |
