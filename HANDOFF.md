@@ -142,7 +142,7 @@ python3 -I build_v2.py          # 자막까지 넣은 최종본 → build/bangsa
 - [ ] 영상 최종 확정되면 조율 세션(session_01WRngj33nggdET5GhU55Eh8)에 send_message로 알리기 — 블로그 세션 session_01WRngj2Vt3ernsywKFUBYXg(`blog/bangsan-legrand.md`), 노션 세션 session_01WRngj4GcPFQdNNTMyoVMXo(`reels/bangsan/notion_draft.md`): 최종 영상 경로·브랜치·커밋, caption.md 경로, 자막 전문, 빈 값(가격 ○○ 등)
 - [ ] 음성 버전 확인: 15.5–17.8s 무음 2.2초(문 장면), '주문해주십니다' 말투, 마지막 문장이 영상 끝(24.9s)에 딱 붙음
 - [ ] 릴스 커버: 템플릿 ①·② 사용자 확인 + 밝은 집 사진 받기 → 고정 3개 커버 제작 (`node profile/src/cover.js`, **커버 전용 세션**)
-- [ ] 프로필: 12-09 소개글 안 확인, 하이라이트용 집 사진 3장 받기 (구매처 정보 / 셀인 순서 / Q&A)
+- [ ] 프로필: 12-09 소개글 안 확인, 하이라이트 선택 (베이지 확정판 / H1~H3 / 집 사진 커버 — 사진 받으면)
 - [ ] 사용자 편집본 위 자막(subtitles_user.md) 확인 → 수정 반영
 - [ ] 사용자 편집본 3.25–3.75s 삼원전기 컷에 행인 얼굴 노출 — 블러 여부 확인
 
@@ -166,6 +166,7 @@ python3 -I build_v2.py          # 자막까지 넣은 최종본 → build/bangsa
 - [ ] 6월 1일 캐러셀: 금액 표 위택스·세무사 확인 후 게시
 
 ## 8. 진행 기록 (최신이 위)
+- **12-09** (프로필 세션) 하이라이트 추가 시안 H1 멀티 뉴트럴 / H2 화이트 / H3 차콜 (아이콘만, 얇은 선) → `profile/highlight/h*_*.png`
 - **12-09** (커버 세션) home.and.peace 스타일로 방향 변경 → 릴스 커버 템플릿 ①제목형(위 1/3 가운데)·②시리즈형(Ep.01+부제) 제작 (`profile/src/cover_tpl.html`, `cover.js`, 샘플 `preview/v4_*`)
 - **12-09** (프로필 세션) 레퍼런스를 home.and.peace로 변경: 이름·소개글 새 안, 하이라이트를 집 사진 커버 3개로 제안, 레퍼런스 스크린샷 `profile/reference/` 저장 → 커버 세션에 새 방향 전달
 - **12-09** 캡션: "주문해주십니다"(자막)가 정확하다고 사용자 확인 → 캡션 수정

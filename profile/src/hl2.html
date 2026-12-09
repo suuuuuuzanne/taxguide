@@ -1,0 +1,49 @@
+<!doctype html><meta charset=utf-8>
+<!-- 하이라이트 추가 시안 (12-09, home.and.peace 톤): ?full=h1-0 형태로 업로드용 한 장 -->
+<style>
+@font-face{font-family:P;src:url(pre/package/dist/web/static/woff2/Pretendard-Bold.woff2);font-weight:700}
+@font-face{font-family:P;src:url(pre/package/dist/web/static/woff2/Pretendard-Medium.woff2);font-weight:500}
+@font-face{font-family:P;src:url(pre/package/dist/web/static/woff2/Pretendard-Black.woff2);font-weight:900}
+html,body{margin:0;background:#fff;font-family:P}
+.page{width:1110px;padding:40px 40px 30px;box-sizing:border-box}
+h1{margin:0;font:900 40px P}
+.desc{margin:8px 0 34px;font:500 24px/1.45 P;color:#555}
+.vtitle{font:700 28px P;margin:0 0 18px}
+.row{display:flex;justify-content:space-between;margin-bottom:46px}
+.hl{width:180px;text-align:center}
+.ring{width:172px;height:172px;border-radius:50%;border:2px solid #dbdbdb;display:flex;align-items:center;justify-content:center;margin:0 auto}
+.in{width:156px;height:156px;border-radius:50%;overflow:hidden;position:relative}
+.lab{margin-top:14px;font:500 26px P;color:#111}
+.art{width:1080px;height:1080px;position:relative}
+.in .art{transform:scale(.1444);transform-origin:0 0;position:absolute;left:0;top:0}
+.full{width:1080px;height:1920px;display:flex;align-items:center;justify-content:center}
+.full .art{flex:none}
+.art svg{position:absolute;left:340px;top:340px;width:400px;height:400px;fill:none;stroke-width:20;stroke-linecap:round;stroke-linejoin:round}
+/* H1 멀티 뉴트럴: 카테고리마다 집 톤(벽·린넨·원목·가죽) */
+.h1.c0{background:#f4f1ec}.h1.c1{background:#e6ddd0}.h1.c2{background:#c9b08f}.h1.c3{background:#8a6f55}.h1.c4{background:#2e2b28}
+.h1 svg{stroke:#2b2724}.h1.c3 svg,.h1.c4 svg{stroke:#f1ebe2}
+/* H2 화이트 + 얇은 선 */
+.h2{background:#fbfaf8}.h2 svg{stroke:#3a3632}
+/* H3 차콜 + 크림 */
+.h3{background:#2e2b28}.h3 svg{stroke:#eee6da}
+</style>
+<div id=root></div>
+<script>
+const I={
+ order:'<rect x="90" y="60" width="320" height="380" rx="30"/><path d="M170 160h170M170 250h170M170 340h110"/><path d="M120 160h0M120 250h0M120 340h0" stroke-width="30"/>',
+ pin:'<path d="M250 450s150-140 150-260a150 150 0 0 0-300 0c0 120 150 260 150 260z"/><circle cx="250" cy="190" r="55"/>',
+ tag:'<path d="M260 60h160v160L230 410a30 30 0 0 1-42 0L90 312a30 30 0 0 1 0-42z"/><circle cx="350" cy="130" r="22"/>',
+ lamp:'<path d="M160 70h180l70 170H90z"/><path d="M250 240v170M160 420h180"/>',
+ qa:'<path d="M80 110a40 40 0 0 1 40-40h260a40 40 0 0 1 40 40v200a40 40 0 0 1-40 40H220l-90 80v-80h-10a40 40 0 0 1-40-40z"/><path d="M210 170a40 40 0 1 1 55 37c-12 5-15 14-15 26M250 290h0"/>',
+};
+const items=[['order','셀인 순서'],['pin','을지로·방산'],['tag','자재·가격'],['lamp','리빙템'],['qa','Q&A']];
+const art=(v,i)=>`<div class="art ${v} c${i}"><svg viewBox="0 0 500 500">${I[items[i][0]]}</svg></div>`;
+const q=new URLSearchParams(location.search);
+if(q.get('full')){const [v,i]=q.get('full').split('-');const c=getComputedStyle;root.innerHTML=`<div class="full ${v} c${i}">${art(v,+i)}</div>`;}
+else{
+ const vs=[['h1','H1 · 멀티 뉴트럴 (벽·린넨·원목·가죽 톤, 집 사진 느낌)'],['h2','H2 · 화이트 + 얇은 선 (가장 미니멀)'],['h3','H3 · 차콜 + 크림 (가죽소파 같은 무게감)']];
+ let h=`<div class=page><h1>하이라이트 추가 시안 · home.and.peace 톤</h1><p class=desc>아이콘만 · 점·영문 없음 · 선을 얇고 작게. 아래 한글은 인스타 하이라이트 이름(앞에 🏷️ 붙이면 레퍼런스와 같은 느낌).</p>`;
+ for(const [v,t] of vs){h+=`<p class=vtitle>${t}</p><div class=row>`;items.forEach((it,i)=>h+=`<div class=hl><div class=ring><div class=in>${art(v,i)}</div></div><div class=lab>${it[1]}</div></div>`);h+='</div>';}
+ root.innerHTML=h+'</div>';
+}
+</script>
