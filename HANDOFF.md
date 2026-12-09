@@ -142,7 +142,7 @@ python3 -I build_v2.py          # 자막까지 넣은 최종본 → build/bangsa
 - [ ] 영상 최종 확정되면 조율 세션(session_01WRngj33nggdET5GhU55Eh8)에 send_message로 알리기 — 블로그 세션 session_01WRngj2Vt3ernsywKFUBYXg(`blog/bangsan-legrand.md`), 노션 세션 session_01WRngj4GcPFQdNNTMyoVMXo(`reels/bangsan/notion_draft.md`): 최종 영상 경로·브랜치·커밋, caption.md 경로, 자막 전문, 빈 값(가격 ○○ 등)
 - [ ] 음성 버전 확인: 15.5–17.8s 무음 2.2초(문 장면), '주문해주십니다' 말투, 마지막 문장이 영상 끝(24.9s)에 딱 붙음
 - [ ] 릴스 커버: 시안 A~G(2차 A~D, 3차 E~G) 중 선택 + 원본 사진 받기 → 1080×1920 템플릿 (**커버 전용 세션**으로 분리, `profile/README.md` 참고)
-- [ ] 프로필: 소개글 구분선 안 1/안 2 선택 + "○천만원" 실제 금액 받기
+- [ ] 프로필: 12-09 소개글 안 확인, 하이라이트용 집 사진 3장 받기 (구매처 정보 / 셀인 순서 / Q&A)
 - [ ] 사용자 편집본 위 자막(subtitles_user.md) 확인 → 수정 반영
 - [ ] 사용자 편집본 3.25–3.75s 삼원전기 컷에 행인 얼굴 노출 — 블러 여부 확인
 
@@ -166,6 +166,7 @@ python3 -I build_v2.py          # 자막까지 넣은 최종본 → build/bangsa
 - [ ] 6월 1일 캐러셀: 금액 표 위택스·세무사 확인 후 게시
 
 ## 8. 진행 기록 (최신이 위)
+- **12-09** (프로필 세션) 레퍼런스를 home.and.peace로 변경: 이름·소개글 새 안, 하이라이트를 집 사진 커버 3개로 제안, 레퍼런스 스크린샷 `profile/reference/` 저장 → 커버 세션에 새 방향 전달
 - **12-09** 캡션: "주문해주십니다"(자막)가 정확하다고 사용자 확인 → 캡션 수정
 - **12-08** (블로그 세션) 네이버 블로그 글 뼈대 작성: 제목 후보 3, 소제목 7, 사진·영상 위치(script_v2.json 기준), 태그 후보, 미확정 ○○ 11개 → `blog/bangsan-legrand.md`
 - **12-08** (노션 세션) 블로그 대체용 노션 페이지 구성 초안 작성(`reels/bangsan/notion_draft.md`), Notion 커넥터 연결 확인. 미확정 값은 ○○
