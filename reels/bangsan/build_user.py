@@ -74,7 +74,7 @@ def main():
             "-t", f"{T:.3f}", "-c:v", "libx264", "-crf", "18", "-preset", "medium", *TAGS, "-c:a", "aac", "-b:a", "160k",
             "-movflags", "+faststart", out]
     run(cmd)
-    md = ["# 자막 체크 — 사용자 편집본 기준", "", f"영상: 사용자가 만든 라이브 편집본 {T:.1f}초 (컷·순서 그대로. 음성은 녹음 파일을 자르지 않고 0초부터 그대로, 자막은 음성 문장 타이밍. 원래 영상 소리 없음)", "",
+    md = ["# 자막 체크 — 사용자 편집본 기준", "", f"영상: 사용자가 만든 라이브 편집본 {T:.1f}초 (컷·순서 그대로. 음성은 문장별로 컷에 대략 맞추고 문장 사이 0.6초 이내. 원래 영상 소리 없음)", "",
           "| # | 시간 | 큰 키워드 | 자막 |", "|---|---|---|---|"]
     md += [f"| {i} | {a:.1f}–{b_:.1f}s | {key['text'] if key else ''} | {cap or ''} |" for i, (a, b_, key, cap, _) in enumerate(st, 1)]
     open(os.path.join(HERE, "subtitles_user.md"), "w", encoding="utf-8").write("\n".join(md) + "\n")
