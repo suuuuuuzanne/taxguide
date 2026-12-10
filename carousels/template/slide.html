@@ -1,0 +1,72 @@
+<!doctype html><meta charset=utf-8>
+<!-- bbibbi_around 캐러셀 템플릿 (1080×1350, 4:5). 직접 열지 말고 render.js로 렌더하세요.
+     슬라이드 데이터는 render.js가 window.SLIDE 로 넣어 줘요.
+     type: cover(표지) / body(본문) / cta(마지막) -->
+<style>
+@font-face{font-family:P;src:url(pre/package/dist/web/static/woff2/Pretendard-Regular.woff2);font-weight:400}
+@font-face{font-family:P;src:url(pre/package/dist/web/static/woff2/Pretendard-Medium.woff2);font-weight:500}
+@font-face{font-family:P;src:url(pre/package/dist/web/static/woff2/Pretendard-SemiBold.woff2);font-weight:600}
+@font-face{font-family:P;src:url(pre/package/dist/web/static/woff2/Pretendard-Bold.woff2);font-weight:700}
+@font-face{font-family:P;src:url(pre/package/dist/web/static/woff2/Pretendard-Black.woff2);font-weight:900}
+:root{--paper:#f4f1ec;--linen:#e6ddd0;--wood:#c9b08f;--walnut:#8a6f55;--ink:#2e2b28;--mute:#7d756c;--ok:#5f7a52;--no:#b0573f}
+html,body{margin:0;background:#000}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:P;color:var(--ink);background:var(--paper);letter-spacing:-1px;word-break:keep-all}
+.ph{position:absolute;inset:0;background-size:cover;background-position:center}
+.ft{position:absolute;left:88px;right:88px;bottom:64px;display:flex;justify-content:space-between;font-size:26px;font-weight:600;color:var(--mute);letter-spacing:0}
+/* 표지: 사진 있으면 사진 꽉 + 흰 글씨, 없으면 페이퍼 + 먹색 글씨 */
+.cover .tx{position:absolute;left:88px;right:88px;top:var(--y,300px)}
+.cover .kick{font-size:34px;font-weight:700;color:var(--walnut);margin-bottom:34px;letter-spacing:-.5px}
+.cover h1{margin:0;font-size:var(--fs,104px);font-weight:900;line-height:1.12;letter-spacing:-4px}
+.cover .sub{margin-top:40px;font-size:40px;font-weight:500;line-height:1.45;color:var(--mute)}
+.cover .mark{display:inline-block;background:linear-gradient(transparent 58%,var(--linen) 58%)}
+.cover.photo{color:#fff}.cover.photo .tx{text-shadow:0 2px 8px #0004,0 6px 30px #0003}
+.cover.photo .kick,.cover.photo .sub,.cover.photo .ft{color:#fffe}.cover.photo .mark{background:none}
+.cover.photo .shade{position:absolute;inset:0;background:linear-gradient(#0000 40%,#0003)}
+/* 본문 */
+.body .num{position:absolute;left:88px;top:110px;font-size:30px;font-weight:700;color:var(--walnut);letter-spacing:0}
+.body .tx{position:absolute;left:88px;right:88px;top:210px}
+.body h2{margin:0 0 56px;font-size:var(--fs,76px);font-weight:900;line-height:1.2;letter-spacing:-3px}
+.body p{margin:0 0 26px;font-size:42px;font-weight:500;line-height:1.5}
+.body ul{list-style:none;margin:0;padding:0}
+.body li{position:relative;padding:30px 0 30px 64px;border-top:2px solid var(--linen);font-size:42px;font-weight:600;line-height:1.42}
+.body li:last-child{border-bottom:2px solid var(--linen)}
+.body li:before{content:"·";position:absolute;left:12px;top:22px;font-size:60px;color:var(--walnut)}
+.body li.v:before{content:"✓";left:6px;top:30px;font-size:42px;font-weight:900;color:var(--ok)}
+.body li.x:before{content:"✕";left:6px;top:30px;font-size:42px;font-weight:900;color:var(--no)}
+.body li small{display:block;margin-top:8px;font-size:32px;font-weight:500;color:var(--mute)}
+.body .note{position:absolute;left:88px;right:88px;bottom:150px;padding:30px 36px;background:var(--linen);border-radius:18px;font-size:34px;font-weight:600;line-height:1.45}
+b,strong{font-weight:900}
+.hl{background:linear-gradient(transparent 60%,var(--wood) 60%)}
+/* 마지막 CTA */
+.cta{background:var(--ink);color:var(--paper)}
+.cta .tx{position:absolute;left:88px;right:88px;top:300px}
+.cta h2{margin:0;font-size:var(--fs,88px);font-weight:900;line-height:1.18;letter-spacing:-3px}
+.cta .acts{margin-top:80px;display:flex;flex-direction:column;gap:22px}
+.cta .act{display:flex;align-items:center;gap:26px;font-size:40px;font-weight:700}
+.cta .act i{font-style:normal;display:flex;align-items:center;justify-content:center;width:76px;height:76px;border-radius:50%;background:#fff1;font-size:36px}
+.cta .ft{color:#b9b0a5}
+.cta .disc{position:absolute;left:88px;right:88px;bottom:140px;font-size:26px;font-weight:500;line-height:1.5;color:#9c9388;letter-spacing:-.3px}
+</style>
+<body><div id=s></div>
+<script>
+const D=window.SLIDE||{type:'cover',title:'제목'};
+const s=document.getElementById('s');
+// 문구 안 문법: 줄바꿈은 \n, **굵게**, ==형광펜==
+const f=t=>(t||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))
+  .replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/==(.+?)==/g,'<span class=hl>$1</span>').replace(/\n/g,'<br>');
+const foot=`<div class=ft><span>@bbibbi_around</span><span>${D.page||''}</span></div>`;
+s.className='s '+D.type+(D.photo?' photo':'');
+if(D.fs) s.style.setProperty('--fs',D.fs+'px');
+if(D.y) s.style.setProperty('--y',D.y+'px');
+if(D.type==='cover'){
+  s.innerHTML=(D.photo?`<div class=ph style="background-image:url('${D.photo}');background-position:${D.pos||'center'}"></div><div class=shade></div>`:'')+
+  `<div class=tx>${D.kicker?`<div class=kick>${f(D.kicker)}</div>`:''}<h1>${f(D.title).replace(/~~(.+?)~~/g,'<span class=mark>$1</span>')}</h1>${D.sub?`<div class=sub>${f(D.sub)}</div>`:''}</div>`+foot;
+}else if(D.type==='body'){
+  const li=(D.items||[]).map(it=>{const o=typeof it==='string'?{t:it}:it;return `<li class="${o.mark||''}">${f(o.t)}${o.small?`<small>${f(o.small)}</small>`:''}</li>`}).join('');
+  s.innerHTML=(D.no?`<div class=num>${f(D.no)}</div>`:'')+`<div class=tx><h2>${f(D.title)}</h2>${(D.text||[]).map(p=>`<p>${f(p)}</p>`).join('')}${li?`<ul>${li}</ul>`:''}</div>`+
+  (D.note?`<div class=note>${f(D.note)}</div>`:'')+foot;
+}else{
+  s.innerHTML=`<div class=tx><h2>${f(D.title)}</h2><div class=acts>${(D.actions||[]).map(a=>`<div class=act><i>${a.icon||'→'}</i>${f(a.t)}</div>`).join('')}</div></div>`+
+  (D.disclaimer?`<div class=disc>${f(D.disclaimer)}</div>`:'')+foot;
+}
+</script>

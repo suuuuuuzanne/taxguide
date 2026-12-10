@@ -7,3 +7,5 @@ profile/src/pre/
 profile/src/f2/
 profile/src/*.tgz
 profile/src/*.png
+carousels/template/pre/
+carousels/template/*.tgz
