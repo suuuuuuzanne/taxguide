@@ -24,6 +24,7 @@
 | 인스타 스킬 연결 | Social Media Skills ✅ / Posty ⏸ OAuth 필요 | 아래 5번 |
 | 팔로워 공유자료(리드마그넷)·댓글/DM 응대 문구 | 🔄 형태(노션 공개 페이지 추천)·키워드→DM 템플릿·자동 DM 방법·link-in-bio 정리, 아이디어 3개 제안 → 사용자 선택 대기 (**공유자료 세션**) | `share/README.md` |
 | 프로필 세팅 (소개글·릴스 커버·하이라이트) | 🔄 하이라이트 ✅ 확정(베이지·아이콘만) / 소개글 안1·2 선택 대기 (프로필 세션) / 릴스 커버 home.and.peace 스타일 템플릿 ①제목형·②시리즈형 완료 → 사용자 확인·집 사진 대기 (**커버 전용 세션**) | `profile/` (README에 결정 내용) |
+| 콘텐츠 기획 (기둥·주간 캘린더·레퍼런스 분석·성과 점검) | 🔄 기둥·4주 캘린더 **초안** → 사용자 확인 대기 (**기획 총괄 세션**) | `plan/pillars.md`, `plan/calendar.md` |
 
 ## 2. 작업 방식 (정해진 규칙)
 
@@ -115,6 +116,8 @@ python3 -I build_v2.py          # 자막까지 넣은 최종본 → build/bangsa
 | reel-caption 스킬 | ✅ 저장소에 있음 | `.claude/skills/reel-caption/SKILL.md` |
 | MeloTTS (무료 한국어 TTS) | 이전 세션 컨테이너에만 설치 (지금은 안 씀) | python 3.11 venv, unidic·NLTK 데이터·python-mecab-ko 필요 |
 | 깃허브 앱 | ✅ 연결됨 | |
+| 영상 스킬 (ffmpeg-skill·hyperframes·rea-video·youtube-watch·ghost-editor) | ⏸ 환경 설정 스크립트 승인 대기 | 세션별 스킬 지도: `SKILLS.md` |
+| 영상 스킬 (ffmpeg-skill·hyperframes·rea-video·youtube-watch·ghost-editor) | ⏸ 환경 설정 스크립트 승인 대기 | 세션별 스킬 지도: `SKILLS.md` |
 
 ### 검토한 깃허브 오픈소스 (2026-12 TOP10)
 - **last30days** (mvanhorn/last30days-skill): 훅 리서치에 유용. 인스타·틱톡은 유료 ScrapeCreators API 키 필요 → 키 생기면 설치.
@@ -132,7 +135,9 @@ python3 -I build_v2.py          # 자막까지 넣은 최종본 → build/bangsa
 | 공유자료 세션 (`session_01WRngj2AdQwbpf2ZAJ8vzy4`) | 팔로워 공유자료(리드마그넷)·댓글/DM 응대 문구 전용. `share/` 관리. 비밀번호 안 받음, 자동 DM은 공식 기능/ManyChat만 |
 | 블로그 세션 (`session_01WRngj2Vt3ernsywKFUBYXg`) | 네이버 블로그 글 작성 (업로드는 사용자). 조율 세션(`session_01WRngj33nggdET5GhU55Eh8`)이 최종 자막·캡션을 보내면 완성 |
 
-두 세션 모두 같은 브랜치에 푸시해요. 푸시 전에 `git fetch` + `merge`.
+| 기획 총괄 세션 (`session_01WRngj2BnMyJ6Y4NL3VFzwj`) | 콘텐츠 기둥, 주간 게시 캘린더, 레퍼런스(바이럴) 영상 분석, 성과 점검. 무엇을 언제 만들지 정하고 각 세션에 작업 지시를 씀 (`plan/`) |
+
+모든 세션이 같은 브랜치에 푸시해요. 푸시 전에 `git fetch` + `merge`.
 
 ---
 
@@ -140,6 +145,7 @@ python3 -I build_v2.py          # 자막까지 넣은 최종본 → build/bangsa
 
 - [ ] 공유자료: 사용자가 아이디어 ①르그랑 가이드 / ②잔금일 체크리스트 / ③셀인 타임라인 중 선택 → 노션 비공개 초안(①은 노션 세션과 조율) (`share/README.md`)
 - [ ] 공유자료: 댓글 키워드 확정(`르그랑`/`잔금`/`셀인`), 자동 DM 방식(수동+빠른 답장 vs ManyChat) 사용자 결정
+- [ ] 기획: `plan/pillars.md`·`plan/calendar.md` 초안 사용자 확인 (보유 공정 소재, 방산 가격 근거 없이 게시 여부, 인사이트 캡처) → 확정 후 각 세션에 작업 지시
 - [ ] 블로그: 조율 세션에서 최종 자막·캡션 받으면 `blog/bangsan-legrand.md` 완성 (파일 안 ○○ 목록 채우기, 가격 근거 없으면 비교 섹션 삭제)
 - [ ] 노션 페이지: 조율 세션이 최종 자막·캡션 보내면 `notion_draft.md` 기준으로 노션 비공개 초안 생성 → 링크 공유. 전화번호 게시 여부·구매 품목/가격 확인 필요
 - [ ] 새 버전 확인(Paperlogy 자막, 음성만, 끊김 수정) → 사용자가 BGM·제목 텍스트 직접 추가
@@ -171,6 +177,7 @@ python3 -I build_v2.py          # 자막까지 넣은 최종본 → build/bangsa
 
 ## 8. 진행 기록 (최신이 위)
 - **12-10** (공유자료 세션) `share/README.md` 작성: 공유자료 형태 비교(노션 공개 페이지 추천), 댓글 키워드→DM·댓글 답 템플릿, 자동 DM(빠른 답장/ManyChat, 비밀번호 안 받음), litt.ly 연결, 아이디어 3개 제안 → 선택 대기. social-media-skills 스킬은 이 세션에 없어 못 씀
+- **12-10** (기획 총괄 세션) 콘텐츠 기둥 4개 초안(순서·구매처·리빙·세금) + 4주 캘린더 초안(주 3회) 작성 → `plan/`. social-media-skills 플러그인 스킬은 이 세션에서 "Unknown skill"로 안 불려서 직접 작성
 - **12-10** (프로필 세션) 손그림 하이라이트 수채화·크레파스 버전 추가 (`draw_wc_*`, `draw_cr_*`)
 - **12-09** (프로필 세션) 하이라이트 레퍼런스 jubilee_ssu(손그림 일러스트) 추가 → 색연필풍 손그림 시안 5개 `profile/highlight/draw_*.png`
 - **12-09** (프로필 세션) 하이라이트 추가 시안 H1 멀티 뉴트럴 / H2 화이트 / H3 차콜 (아이콘만, 얇은 선) → `profile/highlight/h*_*.png`
