@@ -7,4 +7,5 @@
 
 - 답변은 한국어, 틀린 건 틀렸다고 분명히 말하기
 - 색보정 금지(원본 색), 라이브포토 원속도, 근거 없는 "최저가" 단정 금지
+- 세션별로 쓸 스킬은 `SKILLS.md` 참고
 - 캡션은 reel-caption 스킬(`.claude/skills/reel-caption/SKILL.md`)로, 확정된 `subtitles.md`를 근거로 작성
