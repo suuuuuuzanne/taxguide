@@ -27,4 +27,4 @@
 | Hyperframes | heygen-com/hyperframes | ✅ Node + 크롬. 사용 기록(usage note)을 HeyGen에 보냄 — 거절 가능 |
 | Awesome claude video skills | zhuyansen/awesome-claude-video-skills | 스킬이 아니라 목록. 필요한 걸 찾을 때 참고 |
 
-설치: 환경 "기본값"의 설정 스크립트가 새 컨테이너마다 `~/.claude/skills`에 설치(사용자 승인 필요). 확인: `ls ~/.claude/skills`.
+설치: 환경 "기본값"의 설정 스크립트가 새 컨테이너마다 `~/.claude/skills`에 설치(12-10 승인·저장됨, 새 컨테이너부터 적용. 이미 떠 있는 컨테이너엔 없음). 확인: `ls ~/.claude/skills`.
