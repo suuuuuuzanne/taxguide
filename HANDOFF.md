@@ -115,6 +115,8 @@ python3 -I build_v2.py          # 자막까지 넣은 최종본 → build/bangsa
 | reel-caption 스킬 | ✅ 저장소에 있음 | `.claude/skills/reel-caption/SKILL.md` |
 | MeloTTS (무료 한국어 TTS) | 이전 세션 컨테이너에만 설치 (지금은 안 씀) | python 3.11 venv, unidic·NLTK 데이터·python-mecab-ko 필요 |
 | 깃허브 앱 | ✅ 연결됨 | |
+| 영상 스킬 (ffmpeg-skill·hyperframes·rea-video·youtube-watch·ghost-editor) | ⏸ 환경 설정 스크립트 승인 대기 | 세션별 스킬 지도: `SKILLS.md` |
+| 영상 스킬 (ffmpeg-skill·hyperframes·rea-video·youtube-watch·ghost-editor) | ⏸ 환경 설정 스크립트 승인 대기 | 세션별 스킬 지도: `SKILLS.md` |
 
 ### 검토한 깃허브 오픈소스 (2026-12 TOP10)
 - **last30days** (mvanhorn/last30days-skill): 훅 리서치에 유용. 인스타·틱톡은 유료 ScrapeCreators API 키 필요 → 키 생기면 설치.
