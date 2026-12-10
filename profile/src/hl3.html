@@ -19,27 +19,27 @@ h1{margin:0;font:900 40px P}.desc{margin:8px 0 34px;font:500 24px/1.45 P;color:#
 <div id=root></div>
 <script>
 const O='#4a3b31';  // 연필 외곽선 (짙은 갈색)
-const defs=`<defs><filter id=p x="-5%" y="-5%" width="110%" height="110%">
+const defs0=`<defs><filter id=p x="-5%" y="-5%" width="110%" height="110%">
 <feTurbulence type=fractalNoise baseFrequency=.025 numOctaves=2 seed=4 result=w />
 <feDisplacementMap in=SourceGraphic in2=w scale=13 xChannelSelector=R yChannelSelector=G result=d />
 <feTurbulence type=fractalNoise baseFrequency=.9 numOctaves=1 seed=9 result=g />
 <feColorMatrix in=g type=matrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.3 0 0 0 1.45" result=ga />
 <feComposite in=d in2=ga operator=in /></filter></defs>`;
-const S=`stroke="${O}" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"`;
+const S=`class=ol stroke="${O}" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"`;
 const A=[
 // 0 셀인 순서: 페인트 롤러
 `<path d="M150 330q80-14 170 4l10 112q-95 12-185-6z" fill="#ecd3a8"/>
 <rect x="300" y="300" width="430" height="160" rx="50" fill="#f6e7c9" ${S}/>
-<path d="M360 318v124M430 312v136M500 312v136M570 312v136M640 314v130" stroke="#e3cba0" stroke-width="9"/>
+<path class=deco d="M360 318v124M430 312v136M500 312v136M570 312v136M640 314v130" stroke="#e3cba0" stroke-width="9"/>
 <path d="M730 380h70v150H570v80" fill="none" ${S}/>
 <rect x="530" y="600" width="80" height="250" rx="34" fill="#c96d4d" ${S}/>
-<path d="M560 640v170" stroke="#e59a7c" stroke-width="10" stroke-linecap="round"/>`,
+<path class=deco d="M560 640v170" stroke="#e59a7c" stroke-width="10" stroke-linecap="round"/>`,
 // 1 을지로·방산: 시장 가게
 `<path d="M210 800h660" ${S}/>
 <rect x="290" y="440" width="500" height="360" fill="#f7f0e4" ${S}/>
 <rect x="340" y="300" width="400" height="80" rx="10" fill="#7f9878" ${S}/>
 <path d="M270 380h540v80H270z" fill="#f7f0e4" ${S}/>
-<path d="M330 380v80M450 380v80M570 380v80M690 380v80" stroke="#c96d4d" stroke-width="58"/>
+<path d="M301 384h58v72h-58zM421 384h58v72h-58zM541 384h58v72h-58zM661 384h58v72h-58z" fill="#c96d4d"/>
 <path d="M270 460q30 34 60 0q30 34 60 0q30 34 60 0q30 34 60 0q30 34 60 0q30 34 60 0q30 34 60 0q30 34 60 0q30 34 60 0" fill="#f7f0e4" ${S}/>
 <rect x="330" y="560" width="160" height="130" fill="#d7e5e8" ${S}/>
 <path d="M350 640h40v40h-40zM400 650h36v30h-36zM445 630h34v50h-34z" fill="#d9553f"/>
@@ -48,7 +48,7 @@ const A=[
 // 2 자재·가격: 스위치 + 가격표
 `<rect x="330" y="290" width="360" height="500" rx="44" fill="#fbf7ef" ${S}/>
 <rect x="405" y="380" width="210" height="320" rx="26" fill="#ffffff" ${S}/>
-<path d="M425 540h170" stroke="#d8cfc2" stroke-width="9" stroke-linecap="round"/>
+<path class=deco d="M425 540h170" stroke="#d8cfc2" stroke-width="9" stroke-linecap="round"/>
 <circle cx="510" cy="410" r="9" fill="#e7a23a"/>
 <path d="M690 470q60-10 90 40" fill="none" stroke="${O}" stroke-width="7" stroke-linecap="round"/>
 <path d="M745 500l80-20 50 60-30 120-80 10-40-60z" fill="#e9c27a" ${S}/>
@@ -57,9 +57,9 @@ const A=[
 `<circle cx="540" cy="450" r="250" fill="#fbe9bd" opacity=".8"/>
 <path d="M200 820h680" ${S}/>
 <path d="M395 300h290l95 250H300z" fill="#f3dfc3" ${S}/>
-<path d="M450 310l-40 230M510 306l-14 240M570 306l14 240M630 310l40 230" stroke="#dcc29c" stroke-width="9" stroke-linecap="round"/>
+<path class=deco d="M450 310l-40 230M510 306l-14 240M570 306l14 240M630 310l40 230" stroke="#dcc29c" stroke-width="9" stroke-linecap="round"/>
 <path d="M470 560c-60 60-60 200 0 258h140c60-58 60-198 0-258z" fill="#55504b" ${S}/>
-<path d="M500 610q-20 60 0 130" stroke="#7d766f" stroke-width="12" stroke-linecap="round" fill="none"/>`,
+<path class=deco d="M500 610q-20 60 0 130" stroke="#7d766f" stroke-width="12" stroke-linecap="round" fill="none"/>`,
 // 4 Q&A: 말풍선
 `<path d="M250 300h420a70 70 0 0 1 70 70v220a70 70 0 0 1-70 70H430l-110 90v-90h-70a70 70 0 0 1-70-70V370a70 70 0 0 1 70-70z" fill="#f4dcd6" ${S}/>
 <path d="M400 420a60 60 0 1 1 82 56c-18 8-22 20-22 40" fill="none" ${S} stroke-width="16"/>
@@ -69,10 +69,28 @@ const A=[
 ];
 const names=['셀인 순서','을지로·방산','자재·가격','리빙템','Q&A'];
 // 원 안 안전 영역에 맞게 그림을 가운데로 살짝 축소
-const svg=i=>`<svg viewBox="0 0 1080 1080">${defs}<g filter="url(#p)" transform="translate(540 560) scale(1.12) translate(-540 -560)">${A[i]}</g></svg>`;
+const ST=(new URLSearchParams(location.search)).get('s')||'pc';
+const F={
+ pc:`<filter id=f x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type=fractalNoise baseFrequency=.025 numOctaves=2 seed=4 result=w /><feDisplacementMap in=SourceGraphic in2=w scale=13 xChannelSelector=R yChannelSelector=G result=d /><feTurbulence type=fractalNoise baseFrequency=.9 numOctaves=1 seed=9 result=g /><feColorMatrix in=g type=matrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.3 0 0 0 1.45" result=ga /><feComposite in=d in2=ga operator=in /></filter>`,
+ // 수채화: 번짐(큰 변위+블러) · 얼룩(저주파 노이즈로 농도 차) · 가장자리 물 고임(테두리 진하게)
+ wc:`<filter id=f x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type=fractalNoise baseFrequency=.011 numOctaves=3 seed=2 result=w /><feDisplacementMap in=SourceGraphic in2=w scale=30 xChannelSelector=R yChannelSelector=G result=d /><feGaussianBlur in=d stdDeviation=3.5 result=b /><feTurbulence type=fractalNoise baseFrequency=.018 numOctaves=2 seed=11 result=t /><feColorMatrix in=t type=matrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -0.7 0 0 0 1.2" result=tm /><feComposite in=b in2=tm operator=in result=body /><feMorphology in=b operator=erode radius=5 result=er /><feComposite in=b in2=er operator=out result=edge /><feComponentTransfer in=edge result=ed><feFuncR type=linear slope=.72 /><feFuncG type=linear slope=.72 /><feFuncB type=linear slope=.75 /><feFuncA type=linear slope=.8 /></feComponentTransfer><feMerge><feMergeNode in=body /><feMergeNode in=ed /></feMerge></filter>
+ <filter id=pl><feTurbulence type=fractalNoise baseFrequency=.03 numOctaves=2 seed=5 result=w /><feDisplacementMap in=SourceGraphic in2=w scale=8 xChannelSelector=R yChannelSelector=G result=d /><feTurbulence type=fractalNoise baseFrequency=1.1 seed=3 result=g /><feColorMatrix in=g type=matrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.5 0 0 0 1.3" result=ga /><feComposite in=d in2=ga operator=in /></filter>`,
+ // 크레파스: 결 있는 거친 질감(가로로 긴 노이즈) + 종이 흰 틈 + 두꺼운 선
+ cr:`<filter id=f x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type=fractalNoise baseFrequency=.04 numOctaves=2 seed=6 result=w /><feDisplacementMap in=SourceGraphic in2=w scale=10 xChannelSelector=R yChannelSelector=G result=d /><feTurbulence type=fractalNoise baseFrequency=".09 .7" numOctaves=2 seed=8 result=g /><feColorMatrix in=g type=matrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -3.2 0 0 0 2.35" result=ga /><feComposite in=d in2=ga operator=in /></filter>`};
+const CSS={pc:'',
+ wc:`.fl .ol{stroke:none}.fl .deco{opacity:.7}.ln *{fill:none!important;stroke:#6e5d50!important;stroke-width:5!important}.ln .deco{display:none}.ln circle{stroke-width:4!important}`,
+ cr:`.ol{stroke-width:20px}`};
+const svg=i=>{const sc=`translate(540 560) scale(1.12) translate(-540 -560)`;
+ const body=ST==='wc'?`<g class=fl filter="url(#f)" transform="${sc}" opacity=".9">${A[i]}</g><g class=ln filter="url(#pl)" transform="translate(5 -4) ${sc}" opacity=".75">${A[i]}</g>`
+  :`<g filter="url(#f)" transform="${sc}">${A[i]}</g>`;
+ return `<svg viewBox="0 0 1080 1080"><style>${CSS[ST]}</style><defs>${F[ST]}</defs>${body}</svg>`;};
+// 수채화·크레파스는 색을 조금 다르게 (수채화: 맑게, 크레파스: 진하게)
+if(ST==='wc'){for(let k=0;k<A.length;k++)A[k]=A[k].replace(/#55504b/g,'#7c8794').replace(/#7d766f/g,'#a7b0ba');}
+if(ST==='cr'){for(let k=0;k<A.length;k++)A[k]=A[k].replace(/#f6e7c9/g,'#f2d48f').replace(/#ecd3a8/g,'#f0c477').replace(/#f4dcd6/g,'#f2b8aa').replace(/#dbe5d4/g,'#b9d3a8').replace(/#f3dfc3/g,'#f4d39b').replace(/#d7e5e8/g,'#a9d0de').replace(/#e9c27a/g,'#f0b347');}
 const q=new URLSearchParams(location.search);
+const T={pc:'색연필',wc:'수채화',cr:'크레파스'};
 if(q.has('full'))root.innerHTML=`<div class=full>${svg(+q.get('full'))}</div>`;
-else{let h=`<div class=page><h1>하이라이트 추가 시안 · 손그림 일러스트</h1><p class=desc>jubilee_ssu 느낌: 흰 바탕 + 색연필 질감 그림. 그림은 우리 카테고리용으로 새로 그림. 아래 이름은 레퍼런스처럼 '–'로 비워도 돼요.</p><div class=row>`;
+else{let h=`<div class=page><h1>하이라이트 손그림 · ${T[ST]}</h1><p class=desc>jubilee_ssu 느낌: 흰 바탕 + ${T[ST]} 질감 그림. 그림은 우리 카테고리용으로 새로 그림. 아래 이름은 레퍼런스처럼 '–'로 비워도 돼요.</p><div class=row>`;
 names.forEach((n,i)=>h+=`<div class=hl><div class=ring><div class=in>${svg(i)}</div></div><div class=lab>${n}</div></div>`);
 h+='</div><div class=big>'+names.map((n,i)=>svg(i)).join('')+'</div></div>';root.innerHTML=h;}
 </script>

@@ -66,7 +66,8 @@
   - H1 멀티 뉴트럴(벽 #f4f1ec·린넨 #e6ddd0·원목 #c9b08f·월넛 #8a6f55·차콜 #2e2b28) / H2 화이트+얇은 선 / H3 차콜+크림
   - 하이라이트 이름 앞에 🏷️ 붙이면 레퍼런스와 같은 느낌
 
-- 12-09 손그림 시안 (사용자가 원한 건 jubilee_ssu 하이라이트 느낌 — 흰 바탕 + 색연필풍 일러스트, 이름은 '–'): `preview/hl3_preview.jpg`, 업로드용 `highlight/draw_{1..5}.png`, 렌더 `node src/shot_hl3.js` (`src/hl3.html`, SVG + 연필 질감 필터)
+- 12-09 손그림 시안 (사용자가 원한 건 jubilee_ssu 하이라이트 느낌 — 흰 바탕 + 색연필풍 일러스트, 이름은 '–'): `preview/hl3_preview.jpg`, 렌더 `node src/shot_hl3.js` (`src/hl3.html?s=pc|wc|cr`, SVG 질감 필터)
+  - 3가지 재료: 색연필 `highlight/draw_*.png`·`preview/hl3_pc.jpg` / 수채화 `draw_wc_*`·`hl3_wc.jpg` (번짐·가장자리 물 고임·연필 밑선) / 크레파스 `draw_cr_*`·`hl3_cr.jpg` (결 있는 거친 질감·진한 색·두꺼운 선)
   - 그림: 페인트 롤러 / 차양 있는 시장 가게(빨간 박스) / 스위치+가격표 / 주름 갓 조명 / 말풍선 — 레퍼런스 그림(토스트·집)은 따라 그리지 않음
   - 한계: 코드로 만든 질감이라 진짜 색연필보다 깔끔함. 더 손맛을 원하면 직접 그리거나 이미지 생성 도구 사용 검토
   - 레퍼런스 스크린샷 `reference/jubilee_ssu.png`
