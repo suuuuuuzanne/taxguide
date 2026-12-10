@@ -8,12 +8,14 @@
 | 세션 | 역할 | 스킬 |
 |---|---|---|
 | Instagram 영상제작 (`session_01WRngj3pdhC47c6D4B4vcs5`) | 릴스 편집·자막 | **ffmpeg-skill**(컷·자막·음량·내보내기 점검), **hyperframes**(모션그래픽·자막 애니메이션), **reverse-any-video**(레퍼런스 영상 → 편집 가능한 모션그래픽, MotionClone 대체), ghost-editor(시험용), social: reels-script, short-form-video-script, captions-and-clipping, instagram-reels-publishing |
-| 콘텐츠 기획·캘린더·레퍼런스 분석 (`session_01WRngj2BnMyJ6Y4NL3VFzwj`) | 무엇을 언제 만들지, 바이럴 분석 | **rea-video**(프레임 단위 역분석), **youtube-watch**(유튜브 보고 학습), social: content-pillars, content-calendar, batch-content-plan, viral-reverse-engineering, trend-jacking, analytics-and-reporting |
+| 조율·기획 총괄 "인스타 완성 후 블로그/노션 작성" (`session_01WRngj33nggdET5GhU55Eh8`) | 영상 확정 → 블로그·공유자료 넘기기 + 기획·캘린더·바이럴 분석 (12-10 기획 세션 합침) | **rea-video**(프레임 단위 역분석), **youtube-watch**(유튜브 보고 학습), social: content-pillars, content-calendar, batch-content-plan, viral-reverse-engineering, trend-jacking, analytics-and-reporting |
 | 캐러셀 제작 (`session_01WRngj1PgT7TevXcwrjbFE3`) | 캐러셀 기획·이미지 | social: carousel-writer, hook-writer, design-and-templates, quote-cards-and-text-graphics, infographic-and-data-viz |
-| 팔로워 공유자료·댓글 DM (`session_01WRngj2AdQwbpf2ZAJ8vzy4`) | 리드마그넷·DM 문구 | social: lead-magnets-and-funnels, social-selling-and-dm, reply-and-comment-writer, link-in-bio-and-traffic |
+| 팔로워 공유자료·댓글 DM (`session_01WRngj2AdQwbpf2ZAJ8vzy4`) | 리드마그넷·DM 문구·공유용 노션 페이지 (12-10 노션 세션 합침) | social: lead-magnets-and-funnels, social-selling-and-dm, reply-and-comment-writer, link-in-bio-and-traffic |
 | 인스타 캡션 작성 (`session_01WRngj25tQkkqLw6NqkgwMs`) | 캡션 | 저장소 reel-caption 스킬, social: caption-writer, hashtag-strategy, instagram-seo |
 | 네이버 블로그 글 (`session_01WRngj2Vt3ernsywKFUBYXg`) | 블로그 글(업로드는 사용자) | social: cross-platform-repurposing, ai-search-optimization, humanizer |
-| 노션 페이지 / 프로필 / 릴스 커버 / 조율 세션 | 기존 역할 그대로 | 변경 없음 |
+| 인스타 프로필 세팅 (`session_01WRngj384uDFM5kYAvLKDXK`) | 소개글·하이라이트·릴스 커버 (12-10 커버 세션 합침) | social: profile-optimization, thumbnail-design |
+
+보관(archive)한 세션: 기획(`session_01WRngj2BnMyJ6Y4NL3VFzwj`), 릴스 커버(`session_01WRngj3uAJbqutGystbxuEF`), 노션(`session_01WRngj4GcPFQdNNTMyoVMXo`) — 필요하면 되살릴 수 있음.
 
 ## 영상 스킬 출처와 주의점
 
