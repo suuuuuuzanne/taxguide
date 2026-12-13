@@ -145,7 +145,7 @@ python3 -I build_v2.py          # 자막까지 넣은 최종본 → build/bangsa
 
 ## 7. 다음 할 일
 
-- [ ] 캡션 최종 확인(`reels/bangsan/caption.md`): ○○원 채우거나 그 줄 삭제, 협찬 여부, 댓글 DM 대응
+- [ ] 캡션 최종 확인(`reels/bangsan/caption.md`): 협찬 여부, 댓글 DM 대응
 - [ ] (보류) 나레이션 수정본 `narration_v2.md` — 사용자가 기존 나레이션으로 확정해서 안 씀. 나중에 다시 만들 때 참고
 - [ ] 캐러셀: 사용자에게 첫 주제 받기 → `carousels/<주제>/` 기획·slides.json·렌더 (캐러셀 세션)
 - [ ] 캐러셀 템플릿 샘플(`carousels/template/out/01~03.png`) 사용자 확인 → 디자인 수정
