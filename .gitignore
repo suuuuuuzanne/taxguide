@@ -9,3 +9,5 @@ profile/src/*.tgz
 profile/src/*.png
 carousels/template/pre/
 carousels/template/*.tgz
+reels/siotu/media/
+reels/siotu/build/
