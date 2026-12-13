@@ -19,7 +19,7 @@
 | 릴스 템플릿 (인스타 안전영역) | ✅ 완료 | `reels/template/cover.html` (`?guide=1`로 안전영역 표시) |
 | 방산시장 르그랑 릴스 | ✅ **최종 확정(12-13)** — BGM은 사용자가 인스타 앱에서 | `reels/bangsan/final/bangsan_final.mp4`, 자막 `reels/bangsan/subtitles_final.md` |
 | 방산시장 릴스 캡션 | 🔄 삼원전기 비교판 초안 완료 → 가격(○○원) 채우기·사용자 수정 대기 | `reels/bangsan/caption.md` |
-| 방산시장 네이버 블로그 글 | ✅ 완성본(12-13, 최종 자막 기준) → 빈칸(상호·전화 게시·영업시간·협찬·릴스 링크·금액·사진 매칭) 채운 뒤 사용자가 직접 업로드 | `blog/bangsan-legrand.md` (블로그 세션) |
+| 방산시장 네이버 블로그 글 | ✅ 완성본(12-13, 최종 자막 기준) → 빈칸(상호·전화 게시·영업시간·릴스 링크·금액·사진 매칭, 협찬 아님 확정) 채운 뒤 사용자가 직접 업로드 | `blog/bangsan-legrand.md` (블로그 세션) |
 | 방산시장 노션 페이지 (블로그 대체 공유용) | 🔄 구성 초안 완료 → 최종 자막·캡션 받으면 노션 비공개 초안 생성 (노션 전용 세션) | `reels/bangsan/notion_draft.md` |
 | 캐러셀 제작 (캐러셀 전용 세션) | 🔄 작업 방식·템플릿(표지/본문/CTA, 1080×1350) 완료 → 첫 주제 대기 | `carousels/` (README에 순서·사용법) |
 | 인스타 스킬 연결 | Social Media Skills ✅ / Posty ⏸ OAuth 필요 | 아래 5번 |
@@ -152,7 +152,7 @@ python3 -I build_v2.py          # 자막까지 넣은 최종본 → build/bangsa
 - [ ] 공유자료: 사용자가 아이디어 ①르그랑 가이드 / ②잔금일 체크리스트 / ③셀인 타임라인 중 선택 → 노션 비공개 초안(①은 노션 세션과 조율) (`share/README.md`)
 - [ ] 공유자료: 댓글 키워드 확정(`르그랑`/`잔금`/`셀인`), 자동 DM 방식(수동+빠른 답장 vs ManyChat) 사용자 결정
 - [ ] 기획: `plan/pillars.md`·`plan/calendar.md` 초안 사용자 확인 (보유 공정 소재, 방산 가격 근거 없이 게시 여부, 인사이트 캡처) → 확정 후 각 세션에 작업 지시
-- [ ] 블로그: `blog/bangsan-legrand.md` 맨 아래 '남은 빈칸' 7개 채우고 사용자가 네이버에 업로드 (가격 수치 줄은 12-13 삭제, 체감 표현만 남김)
+- [ ] 블로그: `blog/bangsan-legrand.md` 맨 아래 '남은 빈칸' 6개 채우고 사용자가 네이버에 업로드 (가격 수치 줄은 12-13 삭제, 체감 표현만 남김)
 - [ ] 노션 페이지: 조율 세션이 최종 자막·캡션 보내면 `notion_draft.md` 기준으로 노션 비공개 초안 생성 → 링크 공유. 전화번호 게시 여부·구매 품목/가격 확인 필요
 - [ ] 새 버전 확인(Paperlogy 자막, 음성만, 끊김 수정) → 사용자가 BGM·제목 텍스트 직접 추가
 - [x] 영상 최종 확정되면 조율 세션(session_01WRngj33nggdET5GhU55Eh8)에 send_message로 알리기 — 블로그 세션 session_01WRngj2Vt3ernsywKFUBYXg(`blog/bangsan-legrand.md`), 노션 세션 session_01WRngj4GcPFQdNNTMyoVMXo(`reels/bangsan/notion_draft.md`): 최종 영상 경로·브랜치·커밋, caption.md 경로, 자막 전문, 빈 값(가격 ○○ 등)
