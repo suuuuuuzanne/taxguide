@@ -17,7 +17,7 @@
 | 세금 가이드 페이지 오류 수정 | ✅ 완료 | `index.html` |
 | 6월 1일 과세기준일 캐러셀 + 캡션 초안 | ✅ 초안 완료 (금액 표는 재확인 필요) | `drafts/instagram-0601-carousel.md` |
 | 릴스 템플릿 (인스타 안전영역) | ✅ 완료 | `reels/template/cover.html` (`?guide=1`로 안전영역 표시) |
-| 방산시장 르그랑 릴스 (사용자 편집본 25초) | 🔄 자막(Paperlogy)+사용자 음성만, 원래 소리·큰 제목·워터마크 제거 → 사용자 확인 대기 (BGM·제목은 사용자가 직접) | `reels/bangsan/build/bangsan_user_sub.mp4` |
+| 방산시장 르그랑 릴스 | ✅ **최종 확정(12-13)** — BGM은 사용자가 인스타 앱에서 | `reels/bangsan/final/bangsan_final.mp4`, 자막 `reels/bangsan/subtitles_final.md` |
 | 방산시장 릴스 캡션 | 🔄 삼원전기 비교판 초안 완료 → 가격(○○원) 채우기·사용자 수정 대기 | `reels/bangsan/caption.md` |
 | 방산시장 네이버 블로그 글 | 🔄 뼈대 완료(제목 후보·소제목·사진 위치·태그·○○ 목록) → 최종 자막·캡션 받으면 완성 | `blog/bangsan-legrand.md` (블로그 세션) |
 | 방산시장 노션 페이지 (블로그 대체 공유용) | 🔄 구성 초안 완료 → 최종 자막·캡션 받으면 노션 비공개 초안 생성 (노션 전용 세션) | `reels/bangsan/notion_draft.md` |
@@ -145,7 +145,8 @@ python3 -I build_v2.py          # 자막까지 넣은 최종본 → build/bangsa
 
 ## 7. 다음 할 일
 
-- [ ] 나레이션 수정본(`reels/bangsan/narration_v2.md`) 1·2·3·13번 사용자가 CapCut TTS로 녹음해 보내면 해당 자리 교체 + 자막 문구 교체
+- [ ] 캡션: 확정 자막(`subtitles_final.md`) 기준으로 caption.md 갱신 (제목이 '숨은 판매처'로 바뀜, 13번 삼원 비교 문장 유지됨 → 가격 근거 확보 권장)
+- [ ] (보류) 나레이션 수정본 `narration_v2.md` — 사용자가 기존 나레이션으로 확정해서 안 씀. 나중에 다시 만들 때 참고
 - [ ] 캐러셀: 사용자에게 첫 주제 받기 → `carousels/<주제>/` 기획·slides.json·렌더 (캐러셀 세션)
 - [ ] 캐러셀 템플릿 샘플(`carousels/template/out/01~03.png`) 사용자 확인 → 디자인 수정
 - [ ] 공유자료: 사용자가 아이디어 ①르그랑 가이드 / ②잔금일 체크리스트 / ③셀인 타임라인 중 선택 → 노션 비공개 초안(①은 노션 세션과 조율) (`share/README.md`)
@@ -154,7 +155,7 @@ python3 -I build_v2.py          # 자막까지 넣은 최종본 → build/bangsa
 - [ ] 블로그: 조율 세션에서 최종 자막·캡션 받으면 `blog/bangsan-legrand.md` 완성 (파일 안 ○○ 목록 채우기, 가격 근거 없으면 비교 섹션 삭제)
 - [ ] 노션 페이지: 조율 세션이 최종 자막·캡션 보내면 `notion_draft.md` 기준으로 노션 비공개 초안 생성 → 링크 공유. 전화번호 게시 여부·구매 품목/가격 확인 필요
 - [ ] 새 버전 확인(Paperlogy 자막, 음성만, 끊김 수정) → 사용자가 BGM·제목 텍스트 직접 추가
-- [ ] 영상 최종 확정되면 조율 세션(session_01WRngj33nggdET5GhU55Eh8)에 send_message로 알리기 — 블로그 세션 session_01WRngj2Vt3ernsywKFUBYXg(`blog/bangsan-legrand.md`), 노션 세션 session_01WRngj4GcPFQdNNTMyoVMXo(`reels/bangsan/notion_draft.md`): 최종 영상 경로·브랜치·커밋, caption.md 경로, 자막 전문, 빈 값(가격 ○○ 등)
+- [x] 영상 최종 확정되면 조율 세션(session_01WRngj33nggdET5GhU55Eh8)에 send_message로 알리기 — 블로그 세션 session_01WRngj2Vt3ernsywKFUBYXg(`blog/bangsan-legrand.md`), 노션 세션 session_01WRngj4GcPFQdNNTMyoVMXo(`reels/bangsan/notion_draft.md`): 최종 영상 경로·브랜치·커밋, caption.md 경로, 자막 전문, 빈 값(가격 ○○ 등)
 - [ ] 음성 버전 확인: 15.5–17.8s 무음 2.2초(문 장면), '주문해주십니다' 말투, 마지막 문장이 영상 끝(24.9s)에 딱 붙음
 - [ ] 릴스 커버: 템플릿 ①·② 사용자 확인 + 밝은 집 사진 받기 → 고정 3개 커버 제작 (`node profile/src/cover.js`, 프로필 세션)
 - [ ] 프로필: 12-09 소개글 안 확인, 하이라이트 선택 (베이지 확정판 / H1~H3 / 손그림 색연필·수채화·크레파스 / 집 사진 커버)
