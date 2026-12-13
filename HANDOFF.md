@@ -145,7 +145,7 @@ python3 -I build_v2.py          # 자막까지 넣은 최종본 → build/bangsa
 
 ## 7. 다음 할 일
 
-- [ ] DM 노션 페이지(https://app.notion.com/p/4354d03824698153b0f8ce0f87ae6f77, 비공개 초안) 빈칸 채우기: 영업시간·휴무일·지도 링크
+- [ ] 노션 페이지(팔로워 공유용, `reels/bangsan/dm.md`) 사용자가 '웹에 게시' 켜고 공개 링크를 DM 문구에 넣기. 영업시간 등 확인되면 페이지에 추가
 - [ ] (보류) 나레이션 수정본 `narration_v2.md` — 사용자가 기존 나레이션으로 확정해서 안 씀. 나중에 다시 만들 때 참고
 - [ ] 캐러셀: 사용자에게 첫 주제 받기 → `carousels/<주제>/` 기획·slides.json·렌더 (캐러셀 세션)
 - [ ] 캐러셀 템플릿 샘플(`carousels/template/out/01~03.png`) 사용자 확인 → 디자인 수정
