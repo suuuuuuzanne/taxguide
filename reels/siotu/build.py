@@ -42,12 +42,40 @@ def cut_clip(i, c):
              "-frames:v", str(n), "-c:v", "libx264", "-crf", "14", *TAGS, out])
     else:
         n = round((c[2] - c[1]) * FPS)
-        run(["ffmpeg", "-y", "-ss", str(c[1]), "-i", os.path.join(HERE, "media", c[0] + ".mov"), "-vf",
-             "zscale=primariesin=smpte432:matrixin=170m:transferin=709:rangein=full:"
-             "primaries=709:matrix=709:transfer=709:range=limited,format=yuv420p,"
+        src = os.path.join(HERE, "media", ("live_all" if c[0] == "L" else c[0]) + ".mov")
+        # 'L' = 사용자가 라이브포토를 이어 붙인 합본(이미 bt709 full range) -> 범위만 변환. 아이폰 원본 영상은 P3 -> 709.
+        conv = ("scale=in_range=pc:out_range=tv:in_color_matrix=bt709:out_color_matrix=bt709,format=yuv420p," if c[0] == "L" else
+                "zscale=primariesin=smpte432:matrixin=170m:transferin=709:rangein=full:"
+                "primaries=709:matrix=709:transfer=709:range=limited,format=yuv420p,")
+        run(["ffmpeg", "-y", "-ss", str(c[1]), "-i", src, "-vf", conv +
              f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}:(iw-{W})*{c[3] if len(c) > 3 else 0.5},fps={FPS}",
              "-frames:v", str(n), "-an", "-c:v", "libx264", "-crf", "14", *TAGS, out])
     return out, n / FPS
+
+
+def dup_frames(path, thr=0.3):
+    """같은 그림이 이어지는 프레임 번호 (108x192 흑백 평균차 < thr). 사진 컷은 제외하고 쓸 것."""
+    import numpy as np
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-vf", "scale=108:192,format=gray", "-f", "rawvideo", "-"],
+                         capture_output=True).stdout
+    a = np.frombuffer(raw, np.uint8).reshape(-1, 192, 108).astype(np.int16)
+    d = np.abs(np.diff(a, axis=0)).mean(axis=(1, 2))
+    return [i + 1 for i, x in enumerate(d) if x < thr]
+
+
+def smooth(src, out, keep):
+    """렉 제거: 영상 컷 안의 반복 프레임을 빼고 움직임 보간(원속도 유지), 남는 컷 끝 멈춤은 삭제."""
+    drop = [n for n in dup_frames(src) if not keep(n)]
+    if not drop:
+        return src
+    tmp = out + ".mi.mp4"
+    sel = "select='not(" + "+".join(f"eq(n\\,{n})" for n in drop) + ")'"
+    run(["ffmpeg", "-y", "-i", src, "-vf", sel + ",minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1:scd=fdiff:scd_threshold=8,format=yuv420p",
+         "-an", "-c:v", "libx264", "-crf", "14", *TAGS, tmp])
+    drop2 = [n for n in dup_frames(tmp) if not keep(n)]
+    sel2 = ("select='not(" + "+".join(f"eq(n\\,{n})" for n in drop2) + ")'," if drop2 else "") + "setpts=N/30/TB"
+    run(["ffmpeg", "-y", "-i", tmp, "-vf", sel2 + ",format=yuv420p", "-r", "30", "-an", "-c:v", "libx264", "-crf", "14", *TAGS, out])
+    return out
 
 
 def cap_html(text, hook):
@@ -73,12 +101,26 @@ def main():
     files, starts, t = [], [], 0.0
     for i, c in enumerate(S["cuts"]):
         f, d = cut_clip(i, c); files.append(f); starts.append(t); t += d
-    T = t
     lst = os.path.join(B, "list.txt")
     open(lst, "w").write("".join(f"file '{f}'\n" for f in files))
+    joined = os.path.join(B, "joined.mp4")
+    run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", joined])
+    photo = [(round(a * FPS), round((a + (c[1] if len(c) == 2 else 0)) * FPS)) for c, a in zip(S["cuts"], starts) if len(c) == 2]
+    sm = smooth(joined, os.path.join(B, "smooth.mp4"), lambda n: any(a <= n < b for a, b in photo))
+    if sm != joined:  # 잘린 프레임만큼 컷 시작 시각 다시 계산
+        drop_t = len(starts)
+        T_new = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", sm],
+                                     capture_output=True, text=True).stdout)
+        print(f"렉 제거: {t:.2f}s -> {T_new:.2f}s")
+        t = T_new
+    T = t
+    open(lst, "w").write(f"file '{sm}'\n")
     clean = os.path.join(B, "siotu_clean.mp4")
     run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-f", "lavfi", "-i", f"anullsrc=r=48000:cl=stereo",
          "-t", f"{T:.3f}", "-c:v", "libx264", "-crf", "18", *TAGS, "-c:a", "aac", "-shortest", "-movflags", "+faststart", clean])
+    open(os.path.join(B, "cuts.json"), "w").write(json.dumps([[c[0], round(a, 2)] for c, a in zip(S["cuts"], starts)]))
+    if not S["caps"]:
+        print(f"-> {clean} ({T:.2f}s, 자막 없음)"); return
     caps = [(starts[ci] + off, txt) for ci, off, txt in S["caps"]]
     spans = [(a, caps[k + 1][0] if k + 1 < len(caps) else T, txt) for k, (a, txt) in enumerate(caps)]
     names = []
