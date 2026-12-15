@@ -118,6 +118,7 @@ python3 -I build_v2.py          # 자막까지 넣은 최종본 → build/bangsa
 - 색: 사진 P3→sRGB(ICC 변환), 영상 zscale smpte432→709 (방산과 같음). 크롭만, 색보정 없음
 - `photos.md`: 사진·영상 한 줄 설명 (컷 고를 때 참고)
 - 첫 자막 1.5초부터 (앞은 제목 자리). 근거 없는 '하남 최대'·'예약 없이' 등은 안 씀
+- 라이브 가장자리 '번진 띠' 검사: 프레임 가장자리 열의 가로 변화량이 안쪽의 25% 미만인 폭(scratchpad 스크립트, 다음엔 build.py에 넣을 것)
 - 영업시간은 출처마다 다름 → 영상·캡션에 넣지 말 것
 - 썸네일(릴스 커버) 12-15 시안: `cover/cover.html` + `node reels/siotu/cover/render.js` → `cover/out/A_home·B_label·C_label.png` (`_guide`=그리드 3:4 잘림선, git 제외). 글씨는 `reels/template/cover.html` 인스타 안전영역(빨간 칸) 밖 + 그리드 3:4 안 — 확인 이미지 `cover/out/guide_check.jpg`. 처음 시안(12-15)은 3:4만 보고 만들어 B·C 제목이 아래 캡션 영역과 겹쳤음 → 위로 140px 올려 수정. A=①제목형(복도 p0745), B=캐러셀 A-1형 분홍 라벨(p0745), C=같은 형(욕실 부스 p0751). 사진은 드라이브 원본 → P3→sRGB 변환만, 색보정 없음(`cover/*.jpg`, git 제외 — 드라이브에서 다시 받기). 폰트는 `carousels/template/pre`
 
