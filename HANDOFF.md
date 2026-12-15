@@ -22,7 +22,7 @@
 | 방산시장 네이버 블로그 글 | ✅ 완성본(12-13, 최종 자막 기준) → 빈칸(상호·전화 게시·영업시간·릴스 링크·금액·사진 매칭, 협찬 아님 확정) 채운 뒤 사용자가 직접 업로드 | `blog/bangsan-legrand.md` (블로그 세션) |
 | 방산시장 노션 페이지 (블로그 대체 공유용) | 🔄 구성 초안 완료 → 최종 자막·캡션 받으면 노션 비공개 초안 생성 (노션 전용 세션) | `reels/bangsan/notion_draft.md` |
 | 캐러셀 제작 (캐러셀 전용 세션) | 🔄 작업 방식·템플릿(표지/본문/CTA, 1080×1350) 완료, 12-15 표지 A-1(분홍 라벨+그라데이션+고딕)·B-1(연두 라벨+세리프) 확정 → 첫 주제 대기 | `carousels/` (README에 순서·사용법) |
-| 시오튜 릴스 (셀프 인테리어 필수코스) | 🔄 19컷 35.7초(자막 없음, 검은 띠·렉 0) + 나레이션 v4 → 사용자 수정·녹음 대기 | `reels/siotu/build/siotu_clean.mp4`, `reels/siotu/narration.md`, 썸네일 시안 `reels/siotu/cover/out/` (A·B·C 선택 대기) |
+| 시오튜 릴스 (셀프 인테리어 필수코스) | 🔄 19컷 34.9초(자막 없음, 검은 띠·렉 0) + 나레이션 v4 → 사용자 수정·녹음 대기 | `reels/siotu/build/siotu_clean.mp4`, `reels/siotu/narration.md`, 썸네일 시안 `reels/siotu/cover/out/` (A~F 선택 대기) |
 | 인스타 스킬 연결 | Social Media Skills ✅ / Posty ⏸ OAuth 필요 | 아래 5번 |
 | 팔로워 공유자료(리드마그넷)·댓글/DM 응대 문구 | 🔄 형태(노션 공개 페이지 추천)·키워드→DM 템플릿·자동 DM 방법·link-in-bio 정리, 아이디어 3개 제안 → 사용자 선택 대기 (**공유자료 세션**) | `share/README.md` |
 | 프로필 세팅 (소개글·릴스 커버·하이라이트) | 🔄 **프로필 세션 하나가 전부 담당** (12-10 커버 세션 통합). 소개글 ✅ 확정(home.and.peace형) / 하이라이트 손그림(색연필·수채화·크레파스) 선택 대기 / 릴스 커버 템플릿 ①·② 완료 → 사용자 확인·집 사진 대기 | `profile/` (README에 결정 내용) |
@@ -158,7 +158,7 @@ python3 -I build_v2.py          # 자막까지 넣은 최종본 → build/bangsa
 
 ## 7. 다음 할 일
 
-- [ ] 시오튜 썸네일 A/B/C 사용자 선택 → 문구 수정 반영
+- [ ] 시오튜 썸네일 A~F 사용자 선택 → 문구 수정 반영
 - [ ] 시오튜: 자막 초안 v3(`reels/siotu/narration.md`) 사용자 수정 → 녹음 받으면 컷에 맞춰 음성·자막 넣기 → 캡션(reel-caption, 댓글 키워드) → DM 정보
 - [ ] 노션 페이지(팔로워 공유용, `reels/bangsan/dm.md`) 사용자가 '웹에 게시' 켜고 공개 링크를 DM 문구에 넣기. 영업시간 등 확인되면 페이지에 추가
 - [ ] (보류) 나레이션 수정본 `narration_v2.md` — 사용자가 기존 나레이션으로 확정해서 안 씀. 나중에 다시 만들 때 참고
@@ -198,6 +198,7 @@ python3 -I build_v2.py          # 자막까지 넣은 최종본 → build/bangsa
 
 ## 8. 진행 기록 (최신이 위)
 - **12-15** (프로필 세션) 하이라이트 믹스 시안 M1~M4 (화이트+라이트우드 인테리어 기준) → `profile/highlight/mix_*.png`
+- **12-15** (캐러셀 세션) 사용자 레퍼런스(손글씨 Before/After 커버, epik 피드 캡처) 보고 시오튜 썸네일 추가 시안: D 손글씨(나눔펜)+작은 부제+'저장 필수★' 흰 스티커 / E 고딕 제목+키워드 노란 박스 / F 글자별 연두 박스 라벨+개구체 제목. 안전영역 확인 `cover/out/guide_check2.jpg`. 폰트 `carousels/template/f2/np`·`gg`(git 제외, npm pack @fontsource/nanum-pen-script @fontsource/gaegu)
 - **12-15** (프로필 세션) 하이라이트 C1 단색 원을 4개로 축소(을지로·방산+자재·가격 → 자재·구매처) → `profile/highlight/color4_*.png`, 3개안 확인 대기
 - **12-15** (프로필 세션) 하이라이트 단색 원 시안 C1 뉴트럴/C2 포인트/C3 파스텔 → `profile/highlight/color_*.png`
 - **12-15** (캐러셀 세션, 사용자 직접 요청) 시오튜 릴스 썸네일 시안 3개: ①제목형 1 + 캐러셀 A-1 라벨형 2 (드라이브 IMG_0745·0751) → `reels/siotu/cover/`
