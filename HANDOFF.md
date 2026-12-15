@@ -171,7 +171,7 @@ python3 -I build_v2.py          # 자막까지 넣은 최종본 → build/bangsa
 - [x] 영상 최종 확정되면 조율 세션(session_01WRngj33nggdET5GhU55Eh8)에 send_message로 알리기 — 블로그 세션 session_01WRngj2Vt3ernsywKFUBYXg(`blog/bangsan-legrand.md`), 노션 세션 session_01WRngj4GcPFQdNNTMyoVMXo(`reels/bangsan/notion_draft.md`): 최종 영상 경로·브랜치·커밋, caption.md 경로, 자막 전문, 빈 값(가격 ○○ 등)
 - [ ] 음성 버전 확인: 15.5–17.8s 무음 2.2초(문 장면), '주문해주십니다' 말투, 마지막 문장이 영상 끝(24.9s)에 딱 붙음
 - [ ] 릴스 커버: 템플릿 ①·② 사용자 확인 + 밝은 집 사진 받기 → 고정 3개 커버 제작 (`node profile/src/cover.js`, 프로필 세션)
-- [ ] 프로필: 이름 칸 확정, 하이라이트 선택 (베이지 확정판 / H1~H3 / 손그림 색연필·수채화·크레파스 / 집 사진 커버)
+- [ ] 프로필: 이름 칸 확정, 하이라이트 선택 (베이지 확정판 / H1~H3 / 손그림 색연필·수채화·크레파스 / 단색 원 C1~C3 / 집 사진 커버)
 - [ ] 사용자 편집본 위 자막(subtitles_user.md) 확인 → 수정 반영
 - [ ] 사용자 편집본 3.25–3.75s 삼원전기 컷에 행인 얼굴 노출 — 블러 여부 확인
 
@@ -195,6 +195,7 @@ python3 -I build_v2.py          # 자막까지 넣은 최종본 → build/bangsa
 - [ ] 6월 1일 캐러셀: 금액 표 위택스·세무사 확인 후 게시
 
 ## 8. 진행 기록 (최신이 위)
+- **12-15** (프로필 세션) 하이라이트 단색 원 시안 C1 뉴트럴/C2 포인트/C3 파스텔 → `profile/highlight/color_*.png`
 - **12-15** (프로필 세션) 소개글 확정: home.and.peace형 3줄 (`⋆｡˚`)
 - **12-15** (캐러셀 세션) 사용자 결정: 캐러셀 표지 A-1(분홍 라벨)·B-1(연두 라벨) 둘 다 사용, 린넨 라벨판은 안 씀
 - **12-15** (캐러셀 세션) 프로필 세션 전달(레퍼런스 wooyea.house·naggyshome) 반영: 표지 변형 `style:"label"`(색 라벨+아래 그라데이션+흰 고딕 2줄)·`style:"serif"`(라벨+고운바탕 기울임 제목+영문 보조) 추가, 시안 4장(분홍/연두 + 린넨 색) → `carousels/samples/cover-variants/`. 레퍼런스 사진·문구는 안 씀
