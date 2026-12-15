@@ -83,6 +83,8 @@
   - 한계: 코드로 만든 질감이라 진짜 색연필보다 깔끔함. 더 손맛을 원하면 직접 그리거나 이미지 생성 도구 사용 검토
   - 레퍼런스 스크린샷 `reference/jubilee_ssu.png`
 
+- **12-15 사용자: C1이 좋은데 너무 많음 → 4개로 축소안** `preview/hl4_c1_4.jpg`, 업로드용 `highlight/color4_{1..4}.png` (`node src/shot_hl4_final.js`)
+  - 셀인 순서(린넨 #e8dccb) / **자재·구매처**(원목 #b58a5f, 을지로·방산+자재·가격 합침 — 콘텐츠가 늘 겹쳐서) / 리빙템(버건디 #6b2e2a) / Q&A(세이지 #8e9a7a). 흰 원은 배경에 묻혀 뺌
 - 12-15 단색 원 시안 (naggyshome처럼 색만): `preview/hl4_color.jpg`, 업로드용 `highlight/color_c{1,2,3}_{1..5}.png`, 렌더 `node src/shot_hl4.js` (`src/hl4.html`)
   - C1 리빙 뉴트럴(흰·린넨·원목·버건디·세이지) / C2 포인트 컬러(흰·버건디·핑크·형광연두·그린, 이름 영문 대문자) / C3 톤다운 파스텔
 
