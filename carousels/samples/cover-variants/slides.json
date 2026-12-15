@@ -1,0 +1,6 @@
+{"topic":"표지 변형 시안 (사진·문구는 예시, 사진은 저화질 임시)","slides":[
+ {"type":"cover","style":"label","photo":"photo.jpg","label":"구축 아파트 반셀프 1년 돌아보기","title":"30대 커플이\n셀인하고 후회한 것","page":"A-1"},
+ {"type":"cover","style":"label","photo":"photo.jpg","label":"구축 아파트 반셀프 1년 돌아보기","labelColor":"#e6ddd0","labelText":"#2e2b28","title":"30대 커플이\n셀인하고 후회한 것","page":"A-2"},
+ {"type":"cover","style":"serif","photo":"photo.jpg","label":"을지로·방산 구매처 5곳","title":"조명 스위치,\n어디서 사요?","en":"SWITCH & LIGHTING · 5 SHOPS","page":"B-1"},
+ {"type":"cover","style":"serif","photo":"photo.jpg","label":"을지로·방산 구매처 5곳","labelColor":"#e6ddd0","labelText":"#2e2b28","title":"조명 스위치,\n어디서 사요?","en":"SWITCH & LIGHTING · 5 SHOPS","page":"B-2"}
+]}
