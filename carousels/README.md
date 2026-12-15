@@ -50,6 +50,7 @@ mkdir -p pre f2/gb f2/dm && tar xzf pretendard-*.tgz -C pre && tar xzf fontsourc
   - `"serif"` = 사진 + 가운데 작은 라벨 + 세리프 기울임 제목(고운바탕) + 영문 보조(`en`, DM Serif Italic) (B)
   - 라벨 색: `labelColor`/`labelText` (기본 A 분홍 `#f3c6cf`, B 연두 `#cfe8a6`, 뉴트럴은 `#e6ddd0`/`#2e2b28`)
   - 시안: `samples/cover-variants/out/01~04.png` (A-1 분홍 · A-2 린넨 · B-1 연두 · B-2 린넨). 사진은 저화질 임시, 문구는 예시
+  - **12-15 사용자 결정: A-1(분홍 라벨)·B-1(연두 라벨) 둘 다 사용** → 기본값 그대로 쓰면 돼요(`labelColor` 안 넣기). 린넨 라벨(A-2·B-2)은 안 씀
 - `photo` 있으면 표지가 사진 꽉 + 흰 글씨(home.and.peace 커버처럼), 없으면 페이퍼 배경
 - `fs` 글자 크기, `y` 표지 제목 위치, `page` 쪽번호 직접 지정(`""`면 숨김)
 
