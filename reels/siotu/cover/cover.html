@@ -5,6 +5,10 @@
 <style>
 @font-face{font-family:P;src:url(../../../carousels/template/pre/package/dist/web/static/woff2/Pretendard-Bold.woff2);font-weight:700}
 @font-face{font-family:P;src:url(../../../carousels/template/pre/package/dist/web/static/woff2/Pretendard-Black.woff2);font-weight:900}
+@font-face{font-family:NP;src:url(../../../carousels/template/f2/np/package/files/nanum-pen-script-korean-400-normal.woff2)}
+@font-face{font-family:NP;src:url(../../../carousels/template/f2/np/package/files/nanum-pen-script-latin-400-normal.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:GG;src:url(../../../carousels/template/f2/gg/package/files/gaegu-korean-700-normal.woff2)}
+@font-face{font-family:GG;src:url(../../../carousels/template/f2/gg/package/files/gaegu-latin-700-normal.woff2);unicode-range:U+0000-00FF}
 html,body{margin:0;background:#000}
 .c{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:P;color:#fff;word-break:keep-all}
 .ph{position:absolute;inset:0;background-size:cover;background-position:center}
@@ -17,13 +21,29 @@ h1{margin:0;font-weight:900}
 .label .tx{bottom:var(--b,470px)}
 .lab{display:inline-block;padding:12px 22px 13px;border-radius:8px;background:#f3c6cf;color:#5a2a33;font-size:44px;font-weight:700;letter-spacing:-1px;text-shadow:none;margin-bottom:30px}
 .label h1{font-size:112px;line-height:1.16;letter-spacing:-4px}
+.bot .sh{background:linear-gradient(#0000 50%,#0007 100%)}
+.bot .tx{bottom:var(--b,470px)}
+/* D 손글씨형: 손글씨 큰 제목 + 작은 고딕 부제 + 흰 스티커 */
+.hand h1{font-family:NP;font-weight:400;font-size:var(--fs,140px);line-height:1.02;letter-spacing:-1px}
+.sub{margin-top:22px;font-size:40px;font-weight:700;letter-spacing:-1px}
+.stk{position:absolute;background:#fff;color:#111;border:2px solid #111;padding:10px 22px;font-size:38px;font-weight:700;letter-spacing:-1px}
+/* E 형광 키워드형: 작은 윗줄 + 고딕 제목, 키워드만 노란 박스 */
+.hl .kick{font-size:42px;font-weight:700;margin-bottom:24px;letter-spacing:-1px}
+.hl h1{font-size:112px;line-height:1.22;letter-spacing:-4px}
+.hl mark{background:#f6ec4a;color:#111;padding:0 10px;text-shadow:none}
+/* F 글자 박스형: 한 글자씩 연두 박스 라벨 + 손글씨풍 굵은 제목 */
+.box .chars{display:flex;gap:6px;margin-bottom:26px}
+.box .chars span{background:#d9f2a8;color:#2f4a1c;font-size:40px;font-weight:700;width:58px;height:62px;display:flex;align-items:center;justify-content:center;text-shadow:none}
+.box .chars span.sp{background:none;width:14px}
+.box h1{font-family:GG;font-weight:700;font-size:132px;line-height:1.08;letter-spacing:-10px}
 .g,.z{position:absolute;display:none}.g{left:0;right:0;height:240px;background:#39f5}.z{background:#f004}.guide .g,.guide .z{display:block}
 </style>
 <body><div class=c id=c></div>
 <script>
 const C=window.C,c=document.getElementById('c'),e=s=>s.replace(/[&<>]/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[x])).replace(/\n/g,'<br>');
-c.className='c '+C.style+(C.guide?' guide':'');
+c.className='c '+C.style+(['hand','hl','box'].includes(C.style)?' bot':'')+(C.guide?' guide':'');
+if(C.fs)c.style.setProperty('--fs',C.fs+'px');
 if(C.y)c.style.setProperty('--y',C.y+'px'); if(C.b)c.style.setProperty('--b',C.b+'px');
 c.innerHTML=`<div class=ph style="background-image:url('${C.photo}');background-position:${C.pos||'center'}"></div><div class=sh></div>
-<div class=tx>${C.label?`<div class=lab>${e(C.label)}</div>`:''}<h1>${e(C.title)}</h1></div><div class=g style="top:0"></div><div class=g style="bottom:0"></div>${[[0,0,1080,148],[0,148,72,1634],[1008,148,72,1634],[0,1782,1080,138],[382,130,315,85],[907,823,99,1067],[98,1487,567,275],[100,1788,763,92]].map(([l,t,w,h])=>`<div class=z style="left:${l}px;top:${t}px;width:${w}px;height:${h}px"></div>`).join("")}`;
+<div class=tx>${C.label?`<div class=lab>${e(C.label)}</div>`:''}${C.kick?`<div class=kick>${e(C.kick)}</div>`:''}${C.chars?`<div class=chars>${[...C.chars].map(ch=>ch===' '?'<span class=sp></span>':`<span>${e(ch)}</span>`).join('')}</div>`:''}<h1>${e(C.title).replace(/\[\[(.+?)\]\]/g,'<mark>$1</mark>')}</h1>${C.sub?`<div class=sub>${e(C.sub)}</div>`:''}</div>${C.sticker?`<div class=stk style="left:${C.sticker[1]}px;top:${C.sticker[2]}px">${e(C.sticker[0])}</div>`:''}<div class=g style="top:0"></div><div class=g style="bottom:0"></div>${[[0,0,1080,148],[0,148,72,1634],[1008,148,72,1634],[0,1782,1080,138],[382,130,315,85],[907,823,99,1067],[98,1487,567,275],[100,1788,763,92]].map(([l,t,w,h])=>`<div class=z style="left:${l}px;top:${t}px;width:${w}px;height:${h}px"></div>`).join("")}`;
 </script>
