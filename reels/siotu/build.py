@@ -42,13 +42,14 @@ def cut_clip(i, c):
              "-frames:v", str(n), "-c:v", "libx264", "-crf", "14", *TAGS, out])
     else:
         n = round((c[2] - c[1]) * FPS)
+        z = c[4] if len(c) > 4 else 1.0  # 5번째 값: 확대 배율 (가장자리 검은 띠 잘라낼 때)
         src = os.path.join(HERE, "media", ("live_all" if c[0] == "L" else c[0]) + ".mov")
         # 'L' = 사용자가 라이브포토를 이어 붙인 합본(이미 bt709 full range) -> 범위만 변환. 아이폰 원본 영상은 P3 -> 709.
         conv = ("scale=in_range=pc:out_range=tv:in_color_matrix=bt709:out_color_matrix=bt709,format=yuv420p," if c[0] == "L" else
                 "zscale=primariesin=smpte432:matrixin=170m:transferin=709:rangein=full:"
                 "primaries=709:matrix=709:transfer=709:range=limited,format=yuv420p,")
         run(["ffmpeg", "-y", "-ss", str(c[1]), "-i", src, "-vf", conv +
-             f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}:(iw-{W})*{c[3] if len(c) > 3 else 0.5},fps={FPS}",
+             f"scale={round(W*z)}:{round(H*z)}:force_original_aspect_ratio=increase,crop={W}:{H}:(iw-{W})*{c[3] if len(c) > 3 else 0.5}:(ih-{H})/2,fps={FPS}",
              "-frames:v", str(n), "-an", "-c:v", "libx264", "-crf", "14", *TAGS, out])
     return out, n / FPS
 

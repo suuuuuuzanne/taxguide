@@ -1,5 +1,5 @@
 {
- "note": "cuts: [name, secs] 사진 / [name, start, end(, 크롭x)] 영상 원속도. name 'L' = 라이브 합본(media/live_all.mov = live_part1~3 이어붙임). caps 비어 있으면 자막 없는 영상만",
+ "note": "cuts: [name, secs] 사진 / [name, start, end(, 크롭x)] 영상 원속도. name 'L' = 라이브 합본(media/live_all.mov = live_part1~3 이어붙임). caps 비어 있으면 자막 없는 영상만 / 4번째 값=가로 크롭 위치, 5번째 값=확대 배율",
  "cuts": [
   [
    "v0737",
@@ -11,11 +11,6 @@
    "L",
    0.0,
    1.7
-  ],
-  [
-   "L",
-   1.76,
-   3.0
   ],
   [
    "v0747",
@@ -95,12 +90,14 @@
   [
    "L",
    4.9,
-   6.23
+   6.23,
+   1.0,
+   1.12
   ],
   [
    "v0749",
-   0,
-   2.0
+   4.2,
+   6.3
   ]
  ],
  "caps": []
