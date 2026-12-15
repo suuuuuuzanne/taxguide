@@ -8,6 +8,9 @@
 @font-face{font-family:P;src:url(pre/package/dist/web/static/woff2/Pretendard-SemiBold.woff2);font-weight:600}
 @font-face{font-family:P;src:url(pre/package/dist/web/static/woff2/Pretendard-Bold.woff2);font-weight:700}
 @font-face{font-family:P;src:url(pre/package/dist/web/static/woff2/Pretendard-Black.woff2);font-weight:900}
+ @font-face{font-family:GB;src:url(f2/gb/package/files/gowun-batang-korean-700-normal.woff2);font-weight:700}
+@font-face{font-family:GB;src:url(f2/gb/package/files/gowun-batang-latin-700-normal.woff2);font-weight:700;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:DM;src:url(f2/dm/package/files/dm-serif-display-latin-400-italic.woff2);font-style:italic}
 :root{--paper:#f4f1ec;--linen:#e6ddd0;--wood:#c9b08f;--walnut:#8a6f55;--ink:#2e2b28;--mute:#7d756c;--ok:#5f7a52;--no:#b0573f}
 html,body{margin:0;background:#000}
 .s{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:P;color:var(--ink);background:var(--paper);letter-spacing:-1px;word-break:keep-all}
@@ -22,6 +25,19 @@ html,body{margin:0;background:#000}
 .cover.photo{color:#fff}.cover.photo .tx{text-shadow:0 2px 8px #0004,0 6px 30px #0003}
 .cover.photo .kick,.cover.photo .sub,.cover.photo .ft{color:#fffe}.cover.photo .mark{background:none}
 .cover.photo .shade{position:absolute;inset:0;background:linear-gradient(#0000 40%,#0003)}
+/* 표지 변형 A (style:"label") — 사진 + 아래 어두운 그라데이션 + 작은 색 라벨 + 흰 고딕 2줄, 왼쪽 아래 */
+.cover.label .shade{background:linear-gradient(#0000 38%,#0000 50%,#000a 100%)}
+.cover.label .tx{top:auto;bottom:170px}
+.cover .lab{display:inline-block;padding:10px 18px 11px;border-radius:6px;background:var(--lc,#f3c6cf);color:var(--lt,#5a2a33);font-size:32px;font-weight:700;letter-spacing:-.5px;text-shadow:none;margin-bottom:26px}
+.cover.label h1{font-size:var(--fs,84px);line-height:1.2;letter-spacing:-3px}
+.cover.label .sub{margin-top:24px;font-size:34px}
+/* 표지 변형 B (style:"serif") — 사진 + 가운데 작은 라벨 + 세리프 큰 제목(기울임) + 영문 보조 */
+.cover.serif .shade{background:#0002}
+.cover.serif .tx{top:50%;transform:translateY(-55%);text-align:center}
+.cover.serif{--lc:#cfe8a6;--lt:#2f4a1c}
+.cover.serif .lab{font-size:30px;margin-bottom:30px}
+.cover.serif h1{font-family:GB,serif;font-weight:700;font-size:var(--fs,104px);line-height:1.22;letter-spacing:-2px;transform:skewX(-9deg)}
+.cover.serif .en{margin-top:30px;font-family:DM,serif;font-style:italic;font-size:36px;letter-spacing:2px;color:#fffd}
 /* 본문 */
 .body .num{position:absolute;left:88px;top:110px;font-size:30px;font-weight:700;color:var(--walnut);letter-spacing:0}
 .body .tx{position:absolute;left:88px;right:88px;top:210px}
@@ -55,12 +71,14 @@ const s=document.getElementById('s');
 const f=t=>(t||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))
   .replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/==(.+?)==/g,'<span class=hl>$1</span>').replace(/\n/g,'<br>');
 const foot=`<div class=ft><span>@bbibbi_around</span><span>${D.page||''}</span></div>`;
-s.className='s '+D.type+(D.photo?' photo':'');
+s.className='s '+D.type+(D.photo?' photo':'')+(D.style?' '+D.style:'');
+if(D.labelColor) s.style.setProperty('--lc',D.labelColor);
+if(D.labelText) s.style.setProperty('--lt',D.labelText);
 if(D.fs) s.style.setProperty('--fs',D.fs+'px');
 if(D.y) s.style.setProperty('--y',D.y+'px');
 if(D.type==='cover'){
   s.innerHTML=(D.photo?`<div class=ph style="background-image:url('${D.photo}');background-position:${D.pos||'center'}"></div><div class=shade></div>`:'')+
-  `<div class=tx>${D.kicker?`<div class=kick>${f(D.kicker)}</div>`:''}<h1>${f(D.title).replace(/~~(.+?)~~/g,'<span class=mark>$1</span>')}</h1>${D.sub?`<div class=sub>${f(D.sub)}</div>`:''}</div>`+foot;
+  `<div class=tx>${D.label?`<div class=lab>${f(D.label)}</div>`:''}${D.kicker?`<div class=kick>${f(D.kicker)}</div>`:''}<h1>${f(D.title).replace(/~~(.+?)~~/g,'<span class=mark>$1</span>')}</h1>${D.sub?`<div class=sub>${f(D.sub)}</div>`:''}${D.en?`<div class=en>${f(D.en)}</div>`:''}</div>`+foot;
 }else if(D.type==='body'){
   const li=(D.items||[]).map(it=>{const o=typeof it==='string'?{t:it}:it;return `<li class="${o.mark||''}">${f(o.t)}${o.small?`<small>${f(o.small)}</small>`:''}</li>`}).join('');
   s.innerHTML=(D.no?`<div class=num>${f(D.no)}</div>`:'')+`<div class=tx><h2>${f(D.title)}</h2>${(D.text||[]).map(p=>`<p>${f(p)}</p>`).join('')}${li?`<ul>${li}</ul>`:''}</div>`+

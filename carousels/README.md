@@ -22,7 +22,11 @@
 | `render.js` | Playwright로 PNG 렌더. `node render.js slides.json 3` = 3번 장만. 글이 아래 요소와 겹치면 ⚠ 경고 |
 | `sample.json` | 샘플(6월 1일 과세기준일 초안 1·3·8번 장) → `out/01~03.png` |
 
-폰트(git 제외) 받기: `cd carousels/template && npm pack pretendard && mkdir -p pre && tar xzf pretendard-*.tgz -C pre && rm pretendard-*.tgz`
+폰트(git 제외) 받기:
+```bash
+cd carousels/template && npm pack pretendard @fontsource/gowun-batang @fontsource/dm-serif-display
+mkdir -p pre f2/gb f2/dm && tar xzf pretendard-*.tgz -C pre && tar xzf fontsource-gowun-batang-*.tgz -C f2/gb && tar xzf fontsource-dm-serif-display-*.tgz -C f2/dm && rm *.tgz
+```
 
 색: 페이퍼 `#f4f1ec` · 린넨 `#e6ddd0` · 원목 `#c9b08f` · 월넛 `#8a6f55` · 먹색 `#2e2b28` (하이라이트 H1과 같은 팔레트)
 
@@ -41,6 +45,11 @@
 ```
 - 문구 안: 줄바꿈 `\n`, `**굵게**`, `==형광펜(원목색 밑줄)==`, 표지 제목만 `~~린넨 밑줄~~`
 - `mark`: `v` 초록 체크 / `x` 빨강 X / 없으면 점
+- 표지 변형 `style` (12-15, 레퍼런스 wooyea.house·naggyshome 스타일 참고):
+  - `"label"` = 사진 + 아래 어두운 그라데이션 + 작은 색 라벨(`label`) + 흰 고딕 2줄, 왼쪽 아래 (A)
+  - `"serif"` = 사진 + 가운데 작은 라벨 + 세리프 기울임 제목(고운바탕) + 영문 보조(`en`, DM Serif Italic) (B)
+  - 라벨 색: `labelColor`/`labelText` (기본 A 분홍 `#f3c6cf`, B 연두 `#cfe8a6`, 뉴트럴은 `#e6ddd0`/`#2e2b28`)
+  - 시안: `samples/cover-variants/out/01~04.png` (A-1 분홍 · A-2 린넨 · B-1 연두 · B-2 린넨). 사진은 저화질 임시, 문구는 예시
 - `photo` 있으면 표지가 사진 꽉 + 흰 글씨(home.and.peace 커버처럼), 없으면 페이퍼 배경
 - `fs` 글자 크기, `y` 표지 제목 위치, `page` 쪽번호 직접 지정(`""`면 숨김)
 
