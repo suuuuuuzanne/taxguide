@@ -198,6 +198,7 @@ python3 -I build_v2.py          # 자막까지 넣은 최종본 → build/bangsa
 - [ ] 6월 1일 캐러셀: 금액 표 위택스·세무사 확인 후 게시
 
 ## 8. 진행 기록 (최신이 위)
+- **12-15** (프로필 세션) 하이라이트 믹스 시안 M1~M4 (화이트+라이트우드 인테리어 기준) → `profile/highlight/mix_*.png`
 - **12-15** (캐러셀 세션) 사용자 레퍼런스(손글씨 Before/After 커버, epik 피드 캡처) 보고 시오튜 썸네일 추가 시안: D 손글씨(나눔펜)+작은 부제+'저장 필수★' 흰 스티커 / E 고딕 제목+키워드 노란 박스 / F 글자별 연두 박스 라벨+개구체 제목. 안전영역 확인 `cover/out/guide_check2.jpg`. 폰트 `carousels/template/f2/np`·`gg`(git 제외, npm pack @fontsource/nanum-pen-script @fontsource/gaegu)
 - **12-15** (프로필 세션) 하이라이트 C1 단색 원을 4개로 축소(을지로·방산+자재·가격 → 자재·구매처) → `profile/highlight/color4_*.png`, 3개안 확인 대기
 - **12-15** (프로필 세션) 하이라이트 단색 원 시안 C1 뉴트럴/C2 포인트/C3 파스텔 → `profile/highlight/color_*.png`

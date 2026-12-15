@@ -1,0 +1,30 @@
+<!doctype html><meta charset=utf-8>
+<!-- 하이라이트 단색 원 믹스 시안 (12-15): C1·C2·C3 섞기, 화이트+라이트우드 인테리어 기준. ?full=m1-0 -->
+<style>
+@font-face{font-family:P;src:url(pre/package/dist/web/static/woff2/Pretendard-Medium.woff2);font-weight:500}
+@font-face{font-family:P;src:url(pre/package/dist/web/static/woff2/Pretendard-Bold.woff2);font-weight:700}
+@font-face{font-family:P;src:url(pre/package/dist/web/static/woff2/Pretendard-Black.woff2);font-weight:900}
+html,body{margin:0;background:#fff;font-family:P}
+.page{width:1110px;padding:40px 40px 10px;box-sizing:border-box}
+h1{margin:0;font:900 40px P}.desc{margin:8px 0 30px;font:500 24px/1.45 P;color:#555}
+.vtitle{font:700 27px P;margin:0 0 4px}.sub{font:500 21px P;color:#777;margin:0 0 16px}
+.row{display:flex;gap:46px;margin-bottom:38px}
+.hl{width:180px;text-align:center}
+.ring{width:172px;height:172px;border-radius:50%;border:3px solid #dbdbdb;display:flex;align-items:center;justify-content:center;margin:0 auto}
+.in{width:154px;height:154px;border-radius:50%}
+.lab{margin-top:12px;font:500 24px P;color:#111}
+.full{width:1080px;height:1920px}
+</style><div id=root></div>
+<script>
+const P={
+ m1:['M1 · 화이트 & 우드','오프화이트·라이트우드·오크 + C1 세이지를 연하게',['#f1ede6','#e0c7a0','#b98f5e','#a7b297']],
+ m2:['M2 · 우드 + 파스텔','라이트우드 + C3 로즈·세이지 + C1 버건디 한 점',['#e0c7a0','#e8c6bf','#c9d3bb','#7a3530']],
+ m3:['M3 · 우드 + 포인트','오프화이트·라이트우드 + C2 핑크·그린을 톤다운',['#f1ede6','#e0c7a0','#eaa5bd','#93bd78']],
+ m4:['M4 · 우드 톤 그라데이션','밝은 나무 → 진한 나무, 한 계열로 차분하게',['#f2ece2','#e4d1b3','#cfb087','#a7825a']]};
+const N=['셀인 순서','자재·구매처','리빙템','Q&A'];
+const q=new URLSearchParams(location.search);
+if(q.get('full')){const [v,i]=q.get('full').split('-');root.innerHTML=`<div class=full style="background:${P[v][2][+i]}"></div>`;}
+else{let h=`<div class=page><h1>하이라이트 단색 원 · 믹스</h1><p class=desc>C1·C2·C3 섞기 · 인테리어(화이트 + 라이트우드)에 맞춤 · 4개</p>`;
+for(const v in P){h+=`<p class=vtitle>${P[v][0]}</p><p class=sub>${P[v][1]}</p><div class=row>`;P[v][2].forEach((c,i)=>h+=`<div class=hl><div class=ring><div class=in style="background:${c}"></div></div><div class=lab>${N[i]}</div></div>`);h+='</div>';}
+root.innerHTML=h+'</div>';}
+</script>
