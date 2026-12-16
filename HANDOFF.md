@@ -95,7 +95,7 @@ python3 -I build_v2.py          # 자막까지 넣은 최종본 → build/bangsa
 필요한 것:
 - `ffmpeg` (zscale 필터 포함 빌드), `node` + `playwright`(크로미움), `python3` + Pillow
 - `reels/fonts/` (git 제외) 에 아래 파일:
-  - 사용자 제공: `Strenuous-Black.otf`, `HSJiptokki-Black.ttf` 외 여러 개
+  - 사용자 제공 (12-16부터 구글 드라이브 루트에 있음: 아자스체B, 감다살체, 떡상체, OkDanDan, BMKkubulim, 조선100년체 등): `Strenuous-Black.otf`, `HSJiptokki-Black.ttf` 외 여러 개
   - 공개 무료 폰트: `GmarketSansBold.woff`, `GmarketSansMedium.woff`, `NanumSquareB.woff`, `NanumSquareEB.woff`, `Paperlogy-7Bold/8ExtraBold/9Black.woff2`
 - `reels/bangsan/media/` 원본 소재 (사용자에게 다시 받기)
 - 사진은 먼저 `build/p*.png`로 변환해야 해요: EXIF 회전 적용, Display P3 → sRGB (PIL ImageCms), 세로 1210×2150 크롭.
