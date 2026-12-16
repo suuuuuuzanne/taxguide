@@ -79,15 +79,17 @@ def smooth(src, out, keep):
     return out
 
 
+FONT = "Ajaseu-Bold.ttf"  # 12-16 사용자 선택 (이전: Paperlogy-7Bold/8ExtraBold)
+
+
 def cap_html(text, hook):
     return f"""<!doctype html><meta charset=utf-8><style>
-@font-face{{font-family:P7;src:url('../../fonts/Paperlogy-7Bold.woff2')}}
-@font-face{{font-family:P8;src:url('../../fonts/Paperlogy-8ExtraBold.woff2')}}
+@font-face{{font-family:CAP;src:url('../../fonts/{FONT}')}}
 html,body{{margin:0;background:transparent}}.card{{position:relative;width:{W}px;height:{H}px}}
-.cap{{position:absolute;top:535px;left:90px;width:900px;text-align:center;font-family:P7;font-size:52px;color:#fff;white-space:nowrap;
--webkit-text-stroke:4px rgba(0,0,0,.6);paint-order:stroke fill;text-shadow:0 0 6px rgba(0,0,0,.6),0 1px 2px rgba(0,0,0,.8)}}
-.cap.hook{{font-family:P8;font-size:68px;top:515px;-webkit-text-stroke:5px #4a4a4a}}
-</style><div class=card><div class='cap{' hook' if hook else ''}'>{html.escape(text)}</div></div><script>document.fonts.ready.then(()=>{{
+.cap{{position:absolute;top:530px;left:90px;width:900px;text-align:center;font-family:CAP;font-size:{70 if hook else 60}px;color:#fff;white-space:nowrap;
+letter-spacing:1px;-webkit-text-stroke:{6 if hook else 5}px rgba(0,0,0,.75);paint-order:stroke fill;text-shadow:0 0 6px rgba(0,0,0,.5)}}
+</style><div class=card><div class=cap>{html.escape(text)}</div></div><script>document.fonts.load('60px CAP').then(()=>{{
+if(!document.fonts.check('60px CAP'))throw new Error('font missing');
 for(const d of document.querySelectorAll('.cap')){{let f=parseFloat(getComputedStyle(d).fontSize);
 while(d.scrollWidth>900&&f>34){{f-=2;d.style.fontSize=f+'px'}}}}document.body.dataset.ready=1}})</script>"""
 
