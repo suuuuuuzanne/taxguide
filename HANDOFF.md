@@ -22,7 +22,7 @@
 | 방산시장 네이버 블로그 글 | ✅ 완성본(12-13, 최종 자막 기준) → 빈칸(상호·전화 게시·영업시간·릴스 링크·금액·사진 매칭, 협찬 아님 확정) 채운 뒤 사용자가 직접 업로드 | `blog/bangsan-legrand.md` (블로그 세션) |
 | 방산시장 노션 페이지 (블로그 대체 공유용) | 🔄 구성 초안 완료 → 최종 자막·캡션 받으면 노션 비공개 초안 생성 (노션 전용 세션) | `reels/bangsan/notion_draft.md` |
 | 캐러셀 제작 (캐러셀 전용 세션) | 🔄 작업 방식·템플릿(표지/본문/CTA, 1080×1350) 완료, 12-15 표지 A-1(분홍 라벨+그라데이션+고딕)·B-1(연두 라벨+세리프) 확정 → 첫 주제 대기 | `carousels/` (README에 순서·사용법) |
-| 시오튜 릴스 (셀프 인테리어 필수코스) | 🔄 19컷 34.9초(자막 없음, 검은 띠·렉 0) + 나레이션 v4 → 사용자 수정·녹음 대기 | `reels/siotu/build/siotu_clean.mp4`, `reels/siotu/narration.md`, 썸네일 시안 `reels/siotu/cover/out/` (A~F 선택 대기) |
+| 시오튜 릴스 (셀프 인테리어 필수코스) | 🔄 사용자 음성 11줄 + Paperlogy 자막 넣음(`build/siotu_voice.mp4`, 앞 1.5초 비움). 마지막 2줄(저장해두고…/위치 궁금하면 '쇼룸'…) 재녹음 대기 | `reels/siotu/build/siotu_clean.mp4`, `reels/siotu/narration.md`, 썸네일 시안 `reels/siotu/cover/out/` (A~F 선택 대기) |
 | 인스타 스킬 연결 | Social Media Skills ✅ / Posty ⏸ OAuth 필요 | 아래 5번 |
 | 팔로워 공유자료(리드마그넷)·댓글/DM 응대 문구 | 🔄 형태(노션 공개 페이지 추천)·키워드→DM 템플릿·자동 DM 방법·link-in-bio 정리, 아이디어 3개 제안 → 사용자 선택 대기 (**공유자료 세션**) | `share/README.md` |
 | 프로필 세팅 (소개글·릴스 커버·하이라이트) | 🔄 **프로필 세션 하나가 전부 담당** (12-10 커버 세션 통합). 소개글 ✅ 확정(home.and.peace형) / 하이라이트 손그림(색연필·수채화·크레파스) 선택 대기 / 릴스 커버 템플릿 ①·② 완료 → 사용자 확인·집 사진 대기 | `profile/` (README에 결정 내용) |
@@ -160,7 +160,7 @@ python3 -I build_v2.py          # 자막까지 넣은 최종본 → build/bangsa
 ## 7. 다음 할 일
 
 - [ ] 시오튜 썸네일 A~F 사용자 선택 → 문구 수정 반영
-- [ ] 시오튜: 자막 초안 v3(`reels/siotu/narration.md`) 사용자 수정 → 녹음 받으면 컷에 맞춰 음성·자막 넣기 → 캡션(reel-caption, 댓글 키워드) → DM 정보
+- [ ] 시오튜: 12·13번 재녹음 받으면 script.json voice.lines에 추가 → `REUSE=1 python3 -I build.py` → 캡션(reel-caption, 댓글 '쇼룸') → DM 정보
 - [ ] 노션 페이지(팔로워 공유용, `reels/bangsan/dm.md`) 사용자가 '웹에 게시' 켜고 공개 링크를 DM 문구에 넣기. 영업시간 등 확인되면 페이지에 추가
 - [ ] (보류) 나레이션 수정본 `narration_v2.md` — 사용자가 기존 나레이션으로 확정해서 안 씀. 나중에 다시 만들 때 참고
 - [ ] 캐러셀: 사용자에게 첫 주제 받기 → `carousels/<주제>/` 기획·slides.json·렌더 (캐러셀 세션)

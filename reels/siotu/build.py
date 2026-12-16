@@ -98,7 +98,53 @@ await p.goto('file://%s/'+id+'.html');await p.waitForSelector('body[data-ready]'
 await p.screenshot({path:'%s/'+id+'.png',omitBackground:true});}await b.close();})();""" % (W, H, B, B)
 
 
+def place_voice(V, starts):
+    """각 문장을 목표 컷 시작에 맞추되 앞 문장과 G초 넘게 벌어지면 당김 (방산과 같은 규칙). lead초 앞은 비움."""
+    G, pe, out = V.get("max_gap", 1.0), None, []
+    for ln in V["lines"]:
+        t = max(V.get("lead", 1.5), starts[ln["cut"]] + ln.get("off", 0)) if pe is not None else V.get("lead", 1.5)
+        s_ = t if pe is None else min(max(t, pe + 0.15), pe + G)
+        out.append((s_, ln)); pe = s_ + ln["src"][1] - ln["src"][0]
+    return out
+
+
+def voice_and_subs(T, starts, clean):
+    V = S["voice"]; placed = place_voice(V, starts)
+    p0, p1 = V.get("pad", [0.05, 0.08])
+    names, spans = [], []
+    for k, (at, ln) in enumerate(placed):
+        end = placed[k + 1][0] if k + 1 < len(placed) else min(T, at + ln["src"][1] - ln["src"][0] + 0.8)
+        spans.append((at, end, ln["text"]))
+        open(os.path.join(B, f"s_{k:02d}.html"), "w", encoding="utf-8").write(cap_html(ln["text"], k == 0)); names.append(f"s_{k:02d}")
+    js = os.path.join(B, "shot.js"); open(js, "w").write(SHOT)
+    subprocess.run(["node", js] + names, check=True)
+    cmd = ["ffmpeg", "-y", "-i", clean] + sum([["-i", os.path.join(B, n + ".png")] for n in names], []) + ["-i", os.path.join(HERE, V["file"])]
+    vi = len(names) + 1
+    chain, last = [], "0:v"
+    for k, (a, b_, _) in enumerate(spans):
+        chain.append(f"[{last}][{k+1}:v]overlay=0:0:enable='between(t,{a:.3f},{b_-0.001:.3f})'[o{k}]"); last = f"o{k}"
+    parts = []
+    for j, (at, ln) in enumerate(placed):
+        a, b_ = ln["src"]; ms = int(round((at - p0) * 1000))
+        chain.append(f"[{vi}:a]atrim={a - p0:.3f}:{b_ + p1:.3f},asetpts=PTS-STARTPTS,adelay={ms}|{ms}[l{j}]"); parts.append(f"[l{j}]")
+    chain.append(f"anullsrc=r=48000:cl=stereo,atrim=0:{T:.3f}[sil]")
+    chain.append("[sil]" + "".join(parts) + f"amix=inputs={len(parts)+1}:normalize=0:duration=longest,atrim=0:{T:.3f},asetpts=PTS-STARTPTS[aout]")
+    out = os.path.join(B, "siotu_voice.mp4")
+    run(cmd + ["-filter_complex", ";".join(chain), "-map", f"[{last}]", "-map", "[aout]", "-t", f"{T:.3f}", "-c:v", "libx264", "-crf", "18",
+               *TAGS, "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", out])
+    md = ["# 시오튜 릴스 — 자막(음성 배치 결과)", "", f"영상 {T:.1f}초 · 앞 {V.get('lead', 1.5)}초 비움(제목 자리) · Paperlogy 자막 · 원래 소리 없음(BGM은 사용자)", "",
+          "| # | 시간 | 자막 |", "|---|---|---|"] + [f"| {k+1} | {a:.1f}–{b_:.1f}s | {txt} |" for k, (a, b_, txt) in enumerate(spans)]
+    open(os.path.join(HERE, "subtitles.md"), "w", encoding="utf-8").write("\n".join(md) + "\n")
+    print(f"-> {out}")
+
+
 def main():
+    clean = os.path.join(B, "siotu_clean.mp4")
+    if os.environ.get("REUSE") and os.path.exists(clean):  # 컷·렉 제거는 그대로 두고 음성·자막만 다시
+        cs = json.load(open(os.path.join(B, "cuts.json")))
+        T = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", clean],
+                                 capture_output=True, text=True).stdout)
+        return voice_and_subs(T, [a for _, a in cs], clean)
     files, starts, t = [], [], 0.0
     for i, c in enumerate(S["cuts"]):
         f, d = cut_clip(i, c); files.append(f); starts.append(t); t += d
@@ -120,6 +166,9 @@ def main():
     run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-f", "lavfi", "-i", f"anullsrc=r=48000:cl=stereo",
          "-t", f"{T:.3f}", "-c:v", "libx264", "-crf", "18", *TAGS, "-c:a", "aac", "-shortest", "-movflags", "+faststart", clean])
     open(os.path.join(B, "cuts.json"), "w").write(json.dumps([[c[0], round(a, 2)] for c, a in zip(S["cuts"], starts)]))
+    if S.get("voice"):
+        open(os.path.join(B, "cuts.json"), "w").write(json.dumps([[c[0], round(a * T / max(t, 1e-6), 2)] for c, a in zip(S["cuts"], starts)]))
+        return voice_and_subs(T, [a for _, a in json.load(open(os.path.join(B, "cuts.json")))], clean)
     if not S["caps"]:
         print(f"-> {clean} ({T:.2f}s, 자막 없음)"); return
     caps = [(starts[ci] + off, txt) for ci, off, txt in S["caps"]]
