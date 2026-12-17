@@ -171,6 +171,7 @@ python3 -I build_v2.py          # 자막까지 넣은 최종본 → build/bangsa
 
 ## 7. 다음 할 일
 
+- [ ] (사용자) PC로 옮기기: `PC_SETUP.md` 따라 설치·파일 배치 후 PC에서 `claude` 실행
 - [ ] 시오튜 썸네일 A~F 사용자 선택 → 문구 수정 반영
 - [ ] 시오튜: 12·13번 재녹음 받으면 script.json voice.lines에 추가 → `REUSE=1 python3 -I build.py` → 캡션(reel-caption, 댓글 '쇼룸') → DM 정보
 - [ ] 노션 페이지(팔로워 공유용, `reels/bangsan/dm.md`) 사용자가 '웹에 게시' 켜고 공개 링크를 DM 문구에 넣기. 영업시간 등 확인되면 페이지에 추가
