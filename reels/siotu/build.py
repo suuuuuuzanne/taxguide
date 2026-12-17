@@ -82,16 +82,53 @@ def smooth(src, out, keep):
 FONT = "Ajaseu-Bold.ttf"  # 12-16 사용자 선택 (이전: Paperlogy-7Bold/8ExtraBold)
 
 
+PALETTE = json.load(open(os.path.join(HERE, "..", "template", "caption_colors.json"), encoding="utf-8"))["palettes"]
+
+
 def cap_html(text, hook):
+    p = next(x for x in PALETTE if x["id"] == S.get("palette", 5))
+    color = p["point"] if hook else p["base"]
     return f"""<!doctype html><meta charset=utf-8><style>
 @font-face{{font-family:CAP;src:url('../../fonts/{FONT}')}}
 html,body{{margin:0;background:transparent}}.card{{position:relative;width:{W}px;height:{H}px}}
-.cap{{position:absolute;top:530px;left:90px;width:900px;text-align:center;font-family:CAP;font-size:{70 if hook else 60}px;color:#fff;white-space:nowrap;
-letter-spacing:1px;-webkit-text-stroke:{6 if hook else 5}px rgba(0,0,0,.75);paint-order:stroke fill;text-shadow:0 0 6px rgba(0,0,0,.5)}}
+.cap{{position:absolute;top:530px;left:90px;width:900px;text-align:center;font-family:CAP;font-size:{70 if hook else 60}px;color:{color};white-space:nowrap;
+letter-spacing:1px;-webkit-text-stroke:{7 if hook else 6}px {p['stroke']};paint-order:stroke fill;text-shadow:0 0 6px {p['stroke']}80}}
 </style><div class=card><div class=cap>{html.escape(text)}</div></div><script>document.fonts.load('60px CAP').then(()=>{{
 if(!document.fonts.check('60px CAP'))throw new Error('font missing');
 for(const d of document.querySelectorAll('.cap')){{let f=parseFloat(getComputedStyle(d).fontSize);
 while(d.scrollWidth>900&&f>34){{f-=2;d.style.fontSize=f+'px'}}}}document.body.dataset.ready=1}})</script>"""
+
+
+def crop_png(path):
+    """글자 영역만 잘라서 (이미지, x, y). 애니메이션은 작은 영역에서 처리."""
+    from PIL import Image
+    im = Image.open(path); x0, y0, x1, y1 = im.getbbox()
+    x0, y0 = max(0, x0 - 4), max(0, y0 - 4)
+    out = path.replace(".png", "_c.png"); im.crop((x0, y0, min(W, x1 + 4), min(H, y1 + 4))).save(out)
+    return out, x0, y0
+
+
+ANIMS = ["type", "fade_up", "slide", "fade_up", "type", "slide"]
+
+
+def anim_filters(k, idx, a, b_, x, y, base_label):
+    """자막 애니메이션: type(왼쪽부터 타이핑처럼 드러남) / fade_up(페이드+살짝 위로) / slide(왼쪽에서 밀려 들어옴). 끝날 때는 0.15초 페이드아웃."""
+    kind = S.get("caption_anim") or ANIMS[k % len(ANIMS)]
+    d_in, d_out = 0.35, 0.15
+    pre = f"[{idx}:v]format=rgba,"
+    if kind == "type":
+        d_in = min(0.9, max(0.5, (b_ - a) * 0.35))
+        pre += f"geq=r='r(X,Y)':g='g(X,Y)':b='b(X,Y)':a='if(lt(X,W*clip((T-{a:.3f})/{d_in:.3f},0,1)),alpha(X,Y),0)',"
+        xy = (f"{x}", f"{y}")
+    elif kind == "slide":
+        xy = (f"'{x}-140*max(0,1-(t-{a:.3f})/{d_in})^2'", f"{y}")
+        pre += f"fade=t=in:st={a:.3f}:d={d_in}:alpha=1,"
+    else:
+        xy = (f"{x}", f"'{y}+36*max(0,1-(t-{a:.3f})/{d_in})^2'")
+        pre += f"fade=t=in:st={a:.3f}:d={d_in}:alpha=1,"
+    pre += f"fade=t=out:st={b_ - d_out:.3f}:d={d_out}:alpha=1[c{k}]"
+    ov = f"[{base_label}][c{k}]overlay=x={xy[0]}:y={xy[1]}:eval=frame:enable='between(t,{a:.3f},{b_ - 0.001:.3f})'[o{k}]"
+    return [pre, ov], kind
 
 
 SHOT = """const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();
@@ -120,11 +157,12 @@ def voice_and_subs(T, starts, clean):
         open(os.path.join(B, f"s_{k:02d}.html"), "w", encoding="utf-8").write(cap_html(ln["text"], k == 0)); names.append(f"s_{k:02d}")
     js = os.path.join(B, "shot.js"); open(js, "w").write(SHOT)
     subprocess.run(["node", js] + names, check=True)
-    cmd = ["ffmpeg", "-y", "-i", clean] + sum([["-i", os.path.join(B, n + ".png")] for n in names], []) + ["-i", os.path.join(HERE, V["file"])]
+    crops = [crop_png(os.path.join(B, n + ".png")) for n in names]
+    cmd = ["ffmpeg", "-y", "-i", clean] + sum([["-loop", "1", "-framerate", str(FPS), "-t", f"{T:.3f}", "-i", c[0]] for c in crops], []) + ["-i", os.path.join(HERE, V["file"])]
     vi = len(names) + 1
-    chain, last = [], "0:v"
-    for k, (a, b_, _) in enumerate(spans):
-        chain.append(f"[{last}][{k+1}:v]overlay=0:0:enable='between(t,{a:.3f},{b_-0.001:.3f})'[o{k}]"); last = f"o{k}"
+    chain, last, kinds = [], "0:v", []
+    for k, ((a, b_, _), (_, x, y)) in enumerate(zip(spans, crops)):
+        f, kind = anim_filters(k, k + 1, a, b_, x, y, last); chain += f; last = f"o{k}"; kinds.append(kind)
     parts = []
     for j, (at, ln) in enumerate(placed):
         a, b_ = ln["src"]; ms = int(round((at - p0) * 1000))
@@ -135,7 +173,7 @@ def voice_and_subs(T, starts, clean):
     run(cmd + ["-filter_complex", ";".join(chain), "-map", f"[{last}]", "-map", "[aout]", "-t", f"{T:.3f}", "-c:v", "libx264", "-crf", "18",
                *TAGS, "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", out])
     md = ["# 시오튜 릴스 — 자막(음성 배치 결과)", "", f"영상 {T:.1f}초 · 앞 {V.get('lead', 1.5)}초 비움(제목 자리) · Paperlogy 자막 · 원래 소리 없음(BGM은 사용자)", "",
-          "| # | 시간 | 자막 |", "|---|---|---|"] + [f"| {k+1} | {a:.1f}–{b_:.1f}s | {txt} |" for k, (a, b_, txt) in enumerate(spans)]
+          "| # | 시간 | 자막 | 애니메이션 |", "|---|---|---|---|"] + [f"| {k+1} | {a:.1f}–{b_:.1f}s | {txt} | {kinds[k]} |" for k, (a, b_, txt) in enumerate(spans)]
     open(os.path.join(HERE, "subtitles.md"), "w", encoding="utf-8").write("\n".join(md) + "\n")
     print(f"-> {out}")
 
